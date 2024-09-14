@@ -29,7 +29,7 @@ With these future updates in mind, I urge mod creators to adopt SDLS and provide
 
 ### For modders
 
-Current features:
+#### Current features
 
 - Mod creation simplified: SDLS allows mod authors to create mods without having to include unused fields, reducing the mod size (and thus complexity) by about 60%. This includes:
   1. Top-level objects: Some fields are completely unused, while others are not always necessary but crash your game if left blank.
@@ -41,122 +41,136 @@ See below an example of the difference between a basegame JSON quality and an SD
 <details>
 <summary>Basegame JSON</summary>
 <div style="background-color: ##181818; border: 1px solid #e1e4e8; border-radius: 6px; padding: 16px; overflow: auto; font-family: monospace; font-size: 80%;">
-{
-"RelationshipCapable": false,
-"OwnerName": "",
-"Description": "Every day, it melts a little more.",
-"Image": "snowchild",
-"Notes": null,
-"Tag": "Plot - Sacks and Snow",
-"Cap": null,
-"HimbleLevel": 0,
-"UsePyramidNumbers": false,
-"PyramidNumberIncreaseLimit": 50,
-"AvailableAt": null,
-"PreventNaming": false,
-"CssClasses": null,
-"World": null,
-"Ordering": 0,
-"IsSlot": false,
-"LimitedToArea": null,
-"AssignToSlot": null,
-"Persistent": false,
-"QualitiesWhichAllowSecondChanceOnThis": [],
-"Visible": true,
-"Enhancements": [{
-"Level": 1,
-"AssociatedQuality": {
-"RelationshipCapable": false,
-"OwnerName": "",
-"Description": "",
-"Image": null,
-"Notes": null,
-"Tag": null,
-"Cap": null,
-"HimbleLevel": 0,
-"UsePyramidNumbers": false,
-"PyramidNumberIncreaseLimit": 50,
-"AvailableAt": null,
-"PreventNaming": false,
-"CssClasses": null,
-"World": null,
-"Ordering": 0,
-"IsSlot": false,
-"LimitedToArea": null,
-"AssignToSlot": null,
-"Persistent": false,
-"QualitiesWhichAllowSecondChanceOnThis": [],
-"Visible": true,
-"Enhancements": [],
-"EnhancementsDescription": null,
-"AllowsSecondChancesOnChallengesForQuality": null,
-"GivesTrophy": null,
-"UseEvent": null,
-"DifficultyTestType": "Broad",
-"DifficultyScaler": 60,
-"AllowedOn": "Character",
-"Nature": "Unspecified",
-"Category": "Unspecified",
-"LevelDescriptionText": null,
-"ChangeDescriptionText": null,
-"LevelImageText": null,
-"Name": null,
+{<br>
+"RelationshipCapable": false,<br>
+"OwnerName": "",<br>
+"Description": "Every day,<br> it melts a little more.",<br>
+"Image": "snowchild",<br>
+"Notes": null,<br>
+"Tag": "Plot - Sacks and Snow",<br>
+"Cap": null,<br>
+"HimbleLevel": 0,<br>
+"UsePyramidNumbers": false,<br>
+"PyramidNumberIncreaseLimit": 50,<br>
+"AvailableAt": null,<br>
+"PreventNaming": false,<br>
+"CssClasses": null,<br>
+"World": null,<br>
+"Ordering": 0,<br>
+"IsSlot": false,<br>
+"LimitedToArea": null,<br>
+"AssignToSlot": null,<br>
+"Persistent": false,<br>
+"QualitiesWhichAllowSecondChanceOnThis": [],<br>
+"Visible": true,<br>
+"Enhancements": [{<br>"Level": 1,<br>
+"AssociatedQuality": {<br>"RelationshipCapable": false,<br>
+"OwnerName": "",<br>
+"Description": "",<br>
+"Image": null,<br>
+"Notes": null,<br>
+"Tag": null,<br>
+"Cap": null,<br>
+"HimbleLevel": 0,<br>
+"UsePyramidNumbers": false,<br>
+"PyramidNumberIncreaseLimit": 50,<br>
+"AvailableAt": null,<br>
+"PreventNaming": false,<br>
+"CssClasses": null,<br>
+"World": null,<br>
+"Ordering": 0,<br>
+"IsSlot": false,<br>
+"LimitedToArea": null,<br>
+"AssignToSlot": null,<br>
+"Persistent": false,<br>
+"QualitiesWhichAllowSecondChanceOnThis": [],<br>
+"Visible": true,<br>
+"Enhancements": [],<br>
+"EnhancementsDescription": null,<br>
+"AllowsSecondChancesOnChallengesForQuality": null,<br>
+"GivesTrophy": null,<br>
+"UseEvent": null,<br>
+"DifficultyTestType": "Broad",<br>
+"DifficultyScaler": 60,<br>
+"AllowedOn": "Character",<br>
+"Nature": "Unspecified",<br>
+"Category": "Unspecified",<br>
+"LevelDescriptionText": null,<br>
+"ChangeDescriptionText": null,<br>
+"LevelImageText": null,<br>
+"Name": null,<br>
 "Id": 102897
-},
-"AssociatedQualityId": 0,
-"QualityName": null,
-"QualityDescription": null,
-"QualityImage": null,
-"QualityNature": null,
-"QualityCategory": null,
-"QualityAllowedOn": null,
+},<br>
+"AssociatedQualityId": 0,<br>
+"QualityName": null,<br>
+"QualityDescription": null,<br>
+"QualityImage": null,<br>
+"QualityNature": null,<br>
+"QualityCategory": null,<br>
+"QualityAllowedOn": null,<br>
 "Id": 9403
-}],
-"EnhancementsDescription": null,
-"AllowsSecondChancesOnChallengesForQuality": null,
-"GivesTrophy": null,
-"UseEvent": null,
-"DifficultyTestType": "Broad",
-"DifficultyScaler": 60,
-"AllowedOn": "Character",
-"Nature": "Thing",
-"Category": "Curiosity",
-"LevelDescriptionText": null,
-"ChangeDescriptionText": "1|You have brought the Snow Child aboard.~0|The Snow Child has departed.",
-"LevelImageText": null,
-"Name": "The Snow Child",
+}],<br>
+"EnhancementsDescription": null,<br>
+"AllowsSecondChancesOnChallengesForQuality": null,<br>
+"GivesTrophy": null,<br>
+"UseEvent": null,<br>
+"DifficultyTestType": "Broad",<br>
+"DifficultyScaler": 60,<br>
+"AllowedOn": "Character",<br>
+"Nature": "Thing",<br>
+"Category": "Curiosity",<br>
+"LevelDescriptionText": null,<br>
+"ChangeDescriptionText": "1|You have brought the Snow Child aboard.~0|The Snow Child has departed.",<br>
+"LevelImageText": null,<br>
+"Name": "The Snow Child",<br>
 "Id": 123537
-}
-</div>
+}<br></div>
 </details>
 <details>
 <summary>SDLS JSON</summary>
 <div style="background-color: ##181818; border: 1px solid #e1e4e8; border-radius: 6px; padding: 16px; overflow: auto; font-family: monospace; font-size: 80%;">
-{
-"Description": "Every day, it melts a little more.",
-"Image": "snowchild",
-"Tag": "Plot - Sacks and Snow",
+{<br>
+"Description": "Every day,<br> it melts a little more.",<br>
+"Image": "snowchild",<br>
+"Tag": "Plot - Sacks and Snow",<br>
 "Enhancements": [
-{
-"Level": 1,
-"AssociatedQuality": {
-"Id": 102897
-},
-"AssociatedQualityId": 0,
+{<br>"Level": 1,<br>
+"AssociatedQuality": {<br>"Id": 102897
+},<br>
+"AssociatedQualityId": 0,<br>
 "Id": 9403
-}
-],
-"AllowedOn": "Character",
-"Nature": "Thing",
-"Category": "Curiosity",
-"ChangeDescriptionText": "1|You have brought the Snow Child aboard.~0|The Snow Child has departed.",
-"Name": "The Snow Child",
-"Id": 123537
-}
+}<br>],<br>
+"AllowedOn": "Character",<br>
+"Nature": "Thing",<br>
+"Category": "Curiosity",<br>
+"ChangeDescriptionText": "1|You have brought the Snow Child aboard.~0|The Snow Child has departed.",<br>
+"Name": "The Snow Child",<br>
+"Id": 123537<br>
+}<br>
 </div>
 </details>
 
-## What SDLS DOESN'T do  
+#### Planned Features
+
+- Skeleton Key modding: A way to mod existing (basegame or other mods) JSON files without overwriting all values, but instead creating a skeleton path of the JSON, only changing what is necessary. This allows for targeted modifications to specific elements within the JSON structure. Here's an example demonstrating how this would work:
+
+<details>
+<summary>Example: Changing an image nested 3 levels deep in an event</summary>
+<div style="background-color: ##181818; border: 1px solid #e1e4e8; border-radius: 6px; padding: 16px; overflow: auto; font-family: monospace; font-size: 80%;">
+{<br>
+"Id": 1,<br>
+"ChildBranches":{<br>
+"Id": 2,<br>
+"ChildBranches":{<br>
+"Id": 3,<br>
+"Image": "image"<br>
+}<br>
+}<br>
+}<br>
+</div>
+</details>
+
+## What SDLS DOESN'T do
 
 - SDLS does not modify the game's files. SDLS is a compatibility layer, meaning it runs *before* the game is loaded, and does not touch the game's files at all.
 - Change the experience for an end user (currently). Installing this mod without any SDLS mods will not do anything.
