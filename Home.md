@@ -1,5 +1,20 @@
 # **~~Revolutionize~~ Simplify Sunless Sea modding with Sunless Data Loading Simplified**
 
+## The Proper Channels
+
+Have something to say? Here's where you can say it:
+
+- **Bugs and issues:** [GitHub Issues](http://github.com/MagicJinn/SDLS/issues) or [Nexusmods Bugs](https://www.nexusmods.com/sunlesssea/mods/51?tab=bugs) <sub>(Github preferred, or both)</sub>
+- **Discussion:**
+  - [My Discord Server](http://discord.gg/bQvtauxXWp) or [The Failbetter Discord](https://discord.gg/failbettergames) <sub>(preferred)</sub>
+  - [GitHub Discussions](http://github.com/MagicJinn/SDLS/discussions)
+  - [Nexusmods Forum](https://www.nexusmods.com/sunlesssea/mods/51?tab=forum)
+- **Questions or Feature requests:** [Nexusmods Posts](https://www.nexusmods.com/sunlesssea/mods/51?tab=posts)
+- **Financial support:**
+  - [Ko-fi](https://ko-fi.com/magicjinn) <sub>(preferred)</sub>
+  - [Patreon](https://www.patreon.com/MagicJinn)
+  - [Star ⭐ this repository](http://github.com/MagicJinn/SDLS) <sub>(appreciated!)</sub>
+
 ## What is SDLS?
 
 Sunless Data Loading Simplified (SDLS) is both a modders tool and a clientside mod that allows for Sunless Sea mod creation and loading, without (most of) the jank. About 60.6% of the fields in a Sunless Sea .json are unused, and this mod allows you to safely remove them!
