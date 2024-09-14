@@ -6,7 +6,7 @@ Have something to say? Here's where you can say it:
 
 - **Bugs and issues:** [GitHub Issues](http://github.com/MagicJinn/SDLS/issues) or [Nexusmods Bugs](https://www.nexusmods.com/sunlesssea/mods/51?tab=bugs) <sub>(Github preferred, or both)</sub>
 - **Discussion:**
-  - [My Discord Server](http://discord.gg/bQvtauxXWp) or [The Failbetter Discord](https://discord.gg/failbettergames) <sub>(preferred)</sub>
+  - [My Discord Server](http://discord.gg/bQvtauxXWp) or [The Failbetter Discord](https://discord.gg/failbettergames) <sub>(either preferred)</sub>
   - [GitHub Discussions](http://github.com/MagicJinn/SDLS/discussions)
   - [Nexusmods Forum](https://www.nexusmods.com/sunlesssea/mods/51?tab=forum)
 - **Questions or Feature requests:** [Nexusmods Posts](https://www.nexusmods.com/sunlesssea/mods/51?tab=posts)
