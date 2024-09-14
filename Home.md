@@ -35,7 +35,7 @@ Current features:
 
 <details>
 <summary>Basegame JSON</summary>
-{
+```{
     "RelationshipCapable": false,
     "OwnerName": "",
     "Description": "Every day, it melts a little more.",
@@ -120,7 +120,7 @@ Current features:
     "LevelImageText": null,
     "Name": "The Snow Child",
     "Id": 123537
-}
+}```
 </details>
 <details>
 <summary>SDLS JSON</summary>
