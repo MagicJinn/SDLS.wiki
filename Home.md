@@ -31,7 +31,7 @@ With these future updates in mind, I urge mod creators to adopt SDLS and provide
 
 Current features:
 
-- Mod creation simplified: SDLS allows mod authors without having to include the unused fields, reducing the mod size (and thus complexity) by about 60%. 
+- Mod creation simplified: SDLS allows mod authors without having to include the unused fields, reducing the mod size (and thus complexity) by about 60%. This includes both 
 
 <details>
 <summary>Basegame JSON</summary>
