@@ -122,6 +122,7 @@ Current features:
 "Name": "The Snow Child",
 "Id": 123537
 }
+</div>
 </details>
 <details>
 <summary>SDLS JSON</summary>
@@ -131,14 +132,14 @@ Current features:
 "Image": "snowchild",
 "Tag": "Plot - Sacks and Snow",
 "Enhancements": [
-  {
+{
 "Level": 1,
 "AssociatedQuality": {
-  "Id": 102897
+"Id": 102897
 },
 "AssociatedQualityId": 0,
 "Id": 9403
-  }
+}
 ],
 "AllowedOn": "Character",
 "Nature": "Thing",
@@ -146,5 +147,6 @@ Current features:
 "ChangeDescriptionText": "1|You have brought the Snow Child aboard.~0|The Snow Child has departed.",
 "Name": "The Snow Child",
 "Id": 123537
-  }
+}
+</div>
 </details>
