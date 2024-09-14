@@ -1,4 +1,4 @@
-#
+# Changelogs in reverse chronological order
 
 ## 1.5.0
 
