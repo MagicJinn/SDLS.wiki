@@ -1,7 +1,5 @@
 # Sunless Sea JSON Reference
 
-# Sunless Sea JSON Reference
-
 ## Qualities
 
 Qualities represent goods, statuses, progression, ships, and much more. Basically, if you can "have" it, it's a quality.
