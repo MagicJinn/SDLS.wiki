@@ -78,7 +78,10 @@ See below an example of the difference between a basegame JSON quality and an SD
 
 ## What SDLS DOESN'T do
 
-- SDLS does not modify the game's files. SDLS is a compatibility layer, meaning it runs *before* the game is loaded, and does not touch the game's files at all.
+**SDLS does not:**
+
+- Create a new mod format. SDLS *simplifies* mod creation by allowing you to ommit unused fields, but the mod format stays the same.
+- Modify the game's files. SDLS is a compatibility layer, meaning it runs *before* the game is loaded, and does not touch the game's files at all.
 - Change the experience for an end user (currently). Installing this mod without any SDLS mods will not do anything.
 - Improve performance. The loaded .json files are equally bulky as they always were. The .json compilation process can also take a second, though this is run async in 1.5.0+, and shouldn't cause slowdown.
 - Fix mistakes you make, or assume default values when you don't enter one. Some values such as BaseHullDamage have been defaulted to 0 in SDLS, but do not rely on this.
