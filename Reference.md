@@ -4,7 +4,7 @@ Qualities represent goods, statuses, progression, ships, and much more. Basicall
 
 | Field | Description |
 |-|-|
-| Id | Unique ID of the quality. Vanilla IDs are all below 600000. |
+| Id | Unique ID of the quality. Vanilla IDs are all below 600000 (561528 to be precise). |
 | Name | Name of the quality. Some names are used as identifiers, so changing them may cause issues. Examples include: `Luck`, `Memoirs: Your Past`, `Addressed As`, `A stranger`, `Memoirs: Quality of Lodgings`, `Hull`, `Terror`, `Almost Safe`. Possibly more.|
 | Description | The description shown when hovering over the quality in the Gazetteer. Can have formatting like `\r\n` for line breaks and `[text]` for green text. |
 | Image | Name of the image file in the images folder, excluding the extension and context-specific suffixes like 'gaz' or 'small', which are automatically added by the game. |
