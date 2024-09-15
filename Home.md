@@ -53,116 +53,16 @@ With these future updates in mind, I urge mod creators to adopt SDLS and provide
 
 See below an example of the difference between a basegame JSON quality and an SDLS JSON quality.
 
-<details>
-<summary>Basegame JSON</summary>
-<div style="background-color: ##181818; border: 1px solid #e1e4e8; border-radius: 6px; padding: 16px; overflow: auto; font-family: monospace; font-size: 80%;">
-{<br>
-"RelationshipCapable": false,<br>
-"OwnerName": "",<br>
-"Description": "Every day,<br> it melts a little more.",<br>
-"Image": "snowchild",<br>
-"Notes": null,<br>
-"Tag": "Plot - Sacks and Snow",<br>
-"Cap": null,<br>
-"HimbleLevel": 0,<br>
-"UsePyramidNumbers": false,<br>
-"PyramidNumberIncreaseLimit": 50,<br>
-"AvailableAt": null,<br>
-"PreventNaming": false,<br>
-"CssClasses": null,<br>
-"World": null,<br>
-"Ordering": 0,<br>
-"IsSlot": false,<br>
-"LimitedToArea": null,<br>
-"AssignToSlot": null,<br>
-"Persistent": false,<br>
-"QualitiesWhichAllowSecondChanceOnThis": [],<br>
-"Visible": true,<br>
-"Enhancements": [{<br>"Level": 1,<br>
-"AssociatedQuality": {<br>"RelationshipCapable": false,<br>
-"OwnerName": "",<br>
-"Description": "",<br>
-"Image": null,<br>
-"Notes": null,<br>
-"Tag": null,<br>
-"Cap": null,<br>
-"HimbleLevel": 0,<br>
-"UsePyramidNumbers": false,<br>
-"PyramidNumberIncreaseLimit": 50,<br>
-"AvailableAt": null,<br>
-"PreventNaming": false,<br>
-"CssClasses": null,<br>
-"World": null,<br>
-"Ordering": 0,<br>
-"IsSlot": false,<br>
-"LimitedToArea": null,<br>
-"AssignToSlot": null,<br>
-"Persistent": false,<br>
-"QualitiesWhichAllowSecondChanceOnThis": [],<br>
-"Visible": true,<br>
-"Enhancements": [],<br>
-"EnhancementsDescription": null,<br>
-"AllowsSecondChancesOnChallengesForQuality": null,<br>
-"GivesTrophy": null,<br>
-"UseEvent": null,<br>
-"DifficultyTestType": "Broad",<br>
-"DifficultyScaler": 60,<br>
-"AllowedOn": "Character",<br>
-"Nature": "Unspecified",<br>
-"Category": "Unspecified",<br>
-"LevelDescriptionText": null,<br>
-"ChangeDescriptionText": null,<br>
-"LevelImageText": null,<br>
-"Name": null,<br>
-"Id": 102897
-},<br>
-"AssociatedQualityId": 0,<br>
-"QualityName": null,<br>
-"QualityDescription": null,<br>
-"QualityImage": null,<br>
-"QualityNature": null,<br>
-"QualityCategory": null,<br>
-"QualityAllowedOn": null,<br>
-"Id": 9403
-}],<br>
-"EnhancementsDescription": null,<br>
-"AllowsSecondChancesOnChallengesForQuality": null,<br>
-"GivesTrophy": null,<br>
-"UseEvent": null,<br>
-"DifficultyTestType": "Broad",<br>
-"DifficultyScaler": 60,<br>
-"AllowedOn": "Character",<br>
-"Nature": "Thing",<br>
-"Category": "Curiosity",<br>
-"LevelDescriptionText": null,<br>
-"ChangeDescriptionText": "1|You have brought the Snow Child aboard.~0|The Snow Child has departed.",<br>
-"LevelImageText": null,<br>
-"Name": "The Snow Child",<br>
-"Id": 123537
-}<br></div>
+<details> <summary>Basegame JSON</summary>
+
+![SnowChildJSON](images/SnowChildJSON.png)
+
 </details>
-<details>
-<summary>SDLS JSON</summary>
-<div style="background-color: ##181818; border: 1px solid #e1e4e8; border-radius: 6px; padding: 16px; overflow: auto; font-family: monospace; font-size: 80%;">
-{<br>
-"Description": "Every day,<br> it melts a little more.",<br>
-"Image": "snowchild",<br>
-"Tag": "Plot - Sacks and Snow",<br>
-"Enhancements": [
-{<br>"Level": 1,<br>
-"AssociatedQuality": {<br>"Id": 102897
-},<br>
-"AssociatedQualityId": 0,<br>
-"Id": 9403
-}<br>],<br>
-"AllowedOn": "Character",<br>
-"Nature": "Thing",<br>
-"Category": "Curiosity",<br>
-"ChangeDescriptionText": "1|You have brought the Snow Child aboard.~0|The Snow Child has departed.",<br>
-"Name": "The Snow Child",<br>
-"Id": 123537<br>
-}<br>
-</div>
+
+<details> <summary>SDLS JSON</summary>
+
+![SnowChildSDLS](images/SnowChildSDLS.png)
+
 </details>
 
 #### Planned Features
@@ -171,18 +71,9 @@ See below an example of the difference between a basegame JSON quality and an SD
 
 <details>
 <summary>Example: Changing an image nested 3 levels deep in an event</summary>
-<div style="background-color: ##181818; border: 1px solid #e1e4e8; border-radius: 6px; padding: 16px; overflow: auto; font-family: monospace; font-size: 80%;">
-{<br>
-"Id": 1,<br>
-"ChildBranches":{<br>
-"Id": 2,<br>
-"ChildBranches":{<br>
-"Id": 3,<br>
-"Image": "image"<br>
-}<br>
-}<br>
-}<br>
-</div>
+
+![SkeletonKeyModdingExample](images/SkeletonKeyModdingExample.png)
+
 </details>
 
 ## What SDLS DOESN'T do
