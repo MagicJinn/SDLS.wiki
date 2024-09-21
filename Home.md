@@ -10,7 +10,7 @@ Have something to say? Here's where you can say it:
   - [GitHub Discussions](http://github.com/MagicJinn/SDLS/discussions)
   - [Nexusmods Forum](https://www.nexusmods.com/sunlesssea/mods/51?tab=forum)
 - **Questions or Feature requests:** [Nexusmods Posts](https://www.nexusmods.com/sunlesssea/mods/51?tab=posts)
-- **Financial support:**
+- **Development support:**
   - [Ko-fi](https://ko-fi.com/magicjinn) <sub>(preferred)</sub>
   - [Patreon](https://www.patreon.com/MagicJinn)
   - [Star ⭐ this repository](http://github.com/MagicJinn/SDLS) <sub>(appreciated!)</sub>
