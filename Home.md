@@ -19,11 +19,14 @@ Have something to say? Here's where you can say it:
 
 Sunless Data Loading Simplified (SDLS) is both a modders tool and a clientside mod that allows for Sunless Sea mod creation and loading, without (most of) the jank. About 60.6% of the fields in a Sunless Sea .json are unused, and this mod allows you to safely remove them!
 
+It also [decreases loading times](Fastload)!
+
 ### For players
 
 #### Current features
 
-SDLS allows players to load .sdls mods natively*, meaning mod authors can distribute the SDLS mod without having to convert it to a .json file.
+- SDLS allows players to load .sdls mods natively*, meaning mod authors can distribute the SDLS mod without having to convert it to a .json file.
+- [Fastload](Fastload): Reduces load times by about 15-20 seconds by frontloading data repositories asynchronously, even with no mods installed.
 
 <sub>* *SDLS is a compatibility layer, meaning the mods are converted to .json files before being loaded into the game.*</sub>
 
@@ -80,16 +83,14 @@ See below an example of the difference between a basegame JSON quality and an SD
 
 **SDLS does not:**
 
-- Create a new mod format. SDLS *simplifies* mod creation by allowing you to ommit unused fields, but the mod format stays the same.
+- Create a new mod format. SDLS *simplifies* mod creation by allowing you to omit unused fields, but the mod format stays the same.
 - Modify the game's files. SDLS is a compatibility layer, meaning it runs *before* the game is loaded, and does not touch the game's files at all.
-- Change the experience for an end user (currently). Installing this mod without any SDLS mods will not do anything.
-- Improve performance. The loaded .json files are equally bulky as they always were. The .json compilation process can also take a second, though this is run async in 1.5.0+, and shouldn't cause slowdown.
 - Fix mistakes you make, or assume default values when you don't enter one. Some values such as BaseHullDamage have been defaulted to 0 in SDLS, but do not rely on this.
 
 ## Future plans
 
-- Mod merging. The ability to merge all mods into a single mod interally, allowing for compatibility between mods that touch the same areas, edit the same qualities, add new shops, etc.
-- Additional official loaded data support. Currently, I only officially support Qualities and Events, but the other 14 moddable JSONs will be refined.
+- Mod merging. The ability to merge all mods into a single mod internally, allowing for compatibility between mods that touch the same areas, edit the same qualities, add new shops, etc.
+- Additional official loaded data support. Currently, SDLS officially supports Qualities, Events, and Constants, but the other moddable JSONs will be refined.
 
 **Special thanks:**
 
