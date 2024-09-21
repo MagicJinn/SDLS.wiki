@@ -13,9 +13,9 @@ Fields in other components that use the quality component:
 
 | Field | Description |
 |-|-|
-| Id | Unique ID of the quality. Vanilla IDs are all below 600000 (561528 to be precise). |
+| Id | Unique ID of the quality. Vanilla IDs are all below 600000 (561528 to be precise), so pick one above this.|
 | Name | Name of the quality. Some names are used as identifiers, so changing them may cause issues. Examples include: `Luck`, `Memoirs: Your Past`, `Addressed As`, `A stranger`, `Memoirs: Quality of Lodgings`, `Hull`, `Terror`, `Almost Safe`. Possibly more.|
-| Description | The description shown when hovering over the quality in the Gazetteer. Can have formatting like `\r\n` for line breaks and `[text]` for green text. |
+| Description | The text displayed when hovering over the quality in the Gazetteer. Supports various formatting options: `\r\n` for line breaks, `[text]` for green text, `<i>text</i>` for italics, and `<b>text</b>` for bold. |
 | Image | Name of the image file in the images folder, excluding the extension and context-specific suffixes like 'gaz' or 'small', which are automatically added by the game. |
 | Notes | Unused. Can be used for personal notes. |
 | Tag | Used to tag DLC for display on account management screen. Useful for organizing. |
