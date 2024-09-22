@@ -1,8 +1,41 @@
 ## Events
 
+Events represent stories and are the main way you interact with the game. They are organized in a tree-like structure, with events leading to their child events. When you see an event displayed at a location in the game, it's called a storylet. Events live in entities/events.json.
+
+Fields in other components that use the events component:
+
+- LinkToEvent
+- DefaultEvent
+- RareDefaultEvent
+- SuccessEvent
+- RareSuccessEvent
+- UseEvent
+
+| Field | Description |
+|-|-|
+| Id | The unique Id of the event. See <a href="#id-availability">Id availability</a> for availability.|
+| Name | The name of the event. |
+| Description | The text body/description of this event. See <a href="#text-formatting">text formatting</a> for formatting options. |
+| Image | The filename of the image associated with this event. See <a href="#image-formatting">image formatting</a>. |
+| Urgency | How urgent the event is and whether you can avoid it. Set to "Must" to autofire and remove the "Perhaps Not" button. |
+| QualitiesAffected | An array of QualitiesAffected entries which determines which qualities this event affects and how. Cannot be set on a non-autofire root event. |
+| QualitiesRequired | An array of QualitiesRequired entries which determines which qualities this event requires. |
+| ChildBranches | All events that can fire from this event. Accepts an array of event entries. |
+| MoveToAreaId | The Id of the area to which the character should be moved when this event fires. Must be zero for non-autofire root events. |
+| SwitchToSetting | Changes the characters' Setting value when this event fires. Can be used to change the availability of events. Cannot be set to a non-null value on non-autofire root events. Accepts an empty SwitchToSetting entry with an Id. `{"Id":number}`. |
+| LimitedToArea | The area this event is able to appear in. Accepts an empty LimitedToArea entry with an Id. `{"Id":number}` |
+| Setting | The setting this event can appear in. Similar but different to LimitedToArea (additional documentation needed). |
+| ExoticEffects | The exotic effect to execute when exiting the event. Format is `"[ACTION],parameter1,parameter2,..."`.<br>Options:<br>- "[CHANGE_TERRAIN],`Location`/`OldTileName`,`Location`/`NewTileName`" <sup>(used in Hunter's Keep's and the Zeppelins' transformation)</sup><br>- "[MOVE_TO_PORT],`PortName`"<br>- "[GAME_END_EFFECT_WIN]"<br>- "[GAME_END_EFFECT_LOSE]"<br>- "[SELECT_AVATAR]" <sup>(used after picking an "Addressed As")</sup><br>- "[SELECT_LEGACY]"<br>- "[SPAWN_BEASTIE],`EnemyName`"<br>- "[FIGHT_BEASTIE],`EnemyName`" <sup>Possibly a remnant of the old combat system(?)</sup><br>- "[CHANGE_CURRENT_SHIP]" |
+| Ordering | Where in the list of all events this one should go. Higher numbers mean it's higher in the order. |
+| LinkToEvent | The event this event should link to upon pressing the continue button. Accepts an empty event entry with an Id. `{"Id":number}` |
+| Deck | Determines whether certain events are always available, or only available sometimes, dependant on Distribution. Accepts "Always" or "Sometimes". Required field for all root events. |
+| Distribution | Determines how frequent an event is if the Availability of its Deck is Sometimes. Accepts a number between 1 and 100. |
+| Category | Determines the storylet color and some special effects. Options:<br>- "Unspecialised"<sup>(default)</sup><br>- "Ambition" <sup>(silver)</sup><br>- "Episodic" <sup>(Plays a transition sound, stops music. Bronze.)</sup><br>- "QuesticleStart" <sup>(Plays a transition sound, stops music. Red.)</sup><br>- "QuesticleEnd" <sup>(bronze)</sup><br>- "Gold" <sup>(gold)</sup><br>- "Seasonal" <sup>(blue)</sup> |
+| LogInJournalAgainstQuality | Should technically create a log entry based on this event and the specified quality, but this is untested. |
+
 ## Qualities
 
-Qualities represent goods, statuses, progression, ships, and much more. Basically, if you can "have" it, it's a quality.
+Qualities represent goods, statuses, progression, ships, and much more. Basically, if you can "have" it, it's a quality. Qualities live in entities/qualities.json.
 
 Fields in other components that use the quality component:
 
@@ -13,29 +46,76 @@ Fields in other components that use the quality component:
 
 | Field | Description |
 |-|-|
-| Id | Unique ID of the quality. Vanilla IDs are all below 600000 (561528 to be precise), so pick one above this.|
-| Name | Name of the quality. Some names are used as identifiers, so changing them may cause issues. Examples include: `Luck`, `Memoirs: Your Past`, `Addressed As`, `A stranger`, `Memoirs: Quality of Lodgings`, `Hull`, `Terror`, `Almost Safe`. Possibly more.|
-| Description | The text displayed when hovering over the quality in the Gazetteer. Supports various formatting options: `\r\n` for line breaks, `[text]` for green text, `<i>text</i>` for italics, and `<b>text</b>` for bold. |
-| Image | Name of the image file in the images folder, excluding the extension and context-specific suffixes like 'gaz' or 'small', which are automatically added by the game. |
-| Notes | Unused. Can be used for personal notes. |
-| Tag | Used to tag DLC for display on account management screen. Useful for organizing. |
-| Cap | Maximum possible level for a quality. Not supported for Goods category. Examples include Stats and Terror. |
-| AvailableAt | Adds a tooltip to the quality viewable on hover. Example: Unrecruited officers. |
+| Id | Unique Id of the quality. See <a href="#id-availability">Id availability</a> for availability. |
+| Name | Name of the quality. Some names are used as Identifiers, so changing them may cause issues. Examples include: `Luck`, `Memoirs: Your Past`, `Addressed As`, `A stranger`, `Memoirs: Quality of Lodgings`, `Hull`, `Terror`, `Almost Safe`. Possibly more. |
+| Description | The text displayed when hovering over the quality in the Gazetteer. See <a href="#text-formatting">text formatting</a> for formatting options. |
+| Image | Name of the image file in the images folder. See <a href="#image-formatting">image formatting</a>. |
+| Notes | Unused, but can be used for personal notes. |
+| Tag | Used to tag DLC for display on account management screen. Useful for organizing your mod. |
+| Enhancements | Array of qualities whose values this quality alters when equipped. Requires an empty AssociatedQuality with an Id, and a Level. Enhancements do nothing when the quality is not equipped. |
+| AvailableAt | Adds a tooltip to the quality viewable on hover. Unsupported for the goods category (?). Example: Unrecruited officers. |
 | Ordering | Determines position in lists. Lower numbers come first. |
-| LimitedToArea | Area where quality can be equipped/unequipped. |
-| AssignToSlot | Slot to which quality can be assigned. Accepts an empty quality field with the ID of the slot. (`{Id: 123456}`) |
-| Persistent | Whether quality persists between captains. |
-| Enhancements | List of qualities whose values this quality alters when equipped. |
-| UseEvent | Event triggered by interacting with this quality. |
-| DifficultyTestType | Determines success chance calculation method. Accepts two values:<br>- Broad: `((QualityLevel * DifficultyScaler) / DifficultyLevel)`% chance of success.<br>- Narrow: `(50 + DifficultyScaler(QualityLevel - DifficultyLevel))`% or 10% chance of success, whichever is higher.|
+| AssignToSlot | Slot to which quality can be assigned/equipped. Accepts an empty quality entry with the Id of the slot. `{"Id": number}` |
+| Persistent | Whether the quality persists between captains. |
+| UseEvent | Event triggered by interacting with this quality. Requires an empty event with an Id. `{"Id":number}` |
+| DifficultyTestType | Determines success chance calculation method. Accepts two values:<br>- "Broad": `((QualityLevel * DifficultyScaler) / DifficultyLevel)`% chance of success.<br>- "Narrow": `(50 + DifficultyScaler(QualityLevel - DifficultyLevel))`% or 10% chance of success, whichever is higher. |
 | DifficultyScaler | Used in success chance calculations. |
-| AllowedOn | Determines what kind of possessor can hold this quality. Character is for most qualities, User is for special things like DLC related qualities. |
-| Nature | The general class of a quality (Thing, Status, Unspecified). |
+| AllowedOn | Determines what kind of possessor can hold this quality. "User" is for special things like DLC related qualities. The default is "Character" for most qualities. |
+| Nature | The general class of a quality. "Thing", "Status" or "Unspecified". |
 | Category - Status | More specific classification of quality type when Nature is "Status". Possible values:<br> - Unspecified<br> - Circumstance <sup>Example: [Romance: an Affair with...](https://sunlesssea.fandom.com/wiki/Romance:_an_Affair_with...)</sup><br> - Story<br> - Progress <sup>Example: [Progress Of A Nation](https://sunlesssea.fandom.com/wiki/Progress_Of_A_Nation)</sup><br> - Quest <sup>Only used by [Searching for a Hero](https://sunlesssea.fandom.com/wiki/Scrimshander:_Ivory_Archives:_Searching_for_a_Hero)</sup><br> - Accomplishment <sup>Example: [Scion](https://sunlesssea.fandom.com/wiki/Scion)</sup><br> - BasicAbility <sup>Example: [Crew](https://sunlesssea.fandom.com/wiki/Crew)</sup><br> - SpecificAbility <sup>Only used by [Luck](https://sunlesssea.fandom.com/wiki/Luck)</sup><br> - MinorLateral <sup>Only used by [Addressed As](https://sunlesssea.fandom.com/wiki/Addressed_As)</sup><br> These will determine certain attributes of the quality, such as where it is displayed. |
 | Category - Thing | More specific classification of quality type when Nature is "Thing". Possible values:<br> - Companion<br> - Goods<br> - Ship<br> - Curiosity<br> These will determine certain attributes of the quality, such as whether it takes up hold space. |
-| LevelDescriptionText | Unique descriptions for different quality levels. Format: `"level\|description~level\|description"`. Example: [Something Awaits You](https://sunlesssea.fandom.com/wiki/Something_Awaits_You) |
-| ChangeDescriptionText | Text displayed in the Gazetteer when quality changes. Format: `"level\|description~level\|description"`. Example: [Something Awaits You](https://sunlesssea.fandom.com/wiki/Something_Awaits_You) |
-| LevelImageText | Changes the image based on level. Format: `"level\|image~level\|image"`. Example: [Memoirs: Your Own Sweet Skin](https://sunlesssea.fandom.com/wiki/Memoirs:_Your_Own_Sweet_Skin) |
-| UsePyramidNumbers | Attaches levelling system to qualities. Not supported for Goods category. Example: [Favours: Antiquarian](https://sunlesssea.fandom.com/wiki/Favours:_Antiquarian) |
+| LevelDescriptionText | Unique descriptions for different quality levels. Format: `"level\|description~level\|description"`. Example: [Something Awaits You](https://sunlesssea.fandom.com/wiki/Something_Awaits_You). |
+| ChangeDescriptionText | Text displayed in the Gazetteer when quality changes. Format: `"level\|description~level\|description"`. Example: [Something Awaits You](https://sunlesssea.fandom.com/wiki/Something_Awaits_You). |
+| LevelImageText | Changes the image based on level. Format: `"level\|image~level\|image"`. Example: [Memoirs: Your Own Sweet Skin](https://sunlesssea.fandom.com/wiki/Memoirs:_Your_Own_Sweet_Skin). |
+| UsePyramidNumbers | Attaches levelling system to qualities. Not supported for the Goods category. Example: [Favours: Antiquarian](https://sunlesssea.fandom.com/wiki/Favours:_Antiquarian). |
 | PyramidNumberIncreaseLimit | Linked to UsePyramidNumbers. Level cap past which quality must increase by the level cap per level gained. |
+| Cap | Maximum possible level for a quality. Not supported for Goods category. Examples include Stats and Terror. |
+| LimitedToArea | Area where quality can be equipped/unequipped. (Unused in the basegame, possibly non-functional?) |
 | IsSlot | Determines if quality is a slot for other qualities (You most likely won't use this). |
+
+<details>
+<summary>Example quality using (most of) these fields.</summary>
+
+![Example quality using (most of) these fields](images/ExampleQualityJSON.png)
+<details>
+<summary>The quality ingame.</summary>
+
+![The quality ingame](images/ExampleQualityResult.png)
+</details>
+</details>
+
+## Combat Constants
+
+Combat Constants live in constants/combatconstants.json
+
+**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 and below, only 1 mod can edit the constants.**
+
+TODO
+
+## Navigation Constants
+
+Navigation Constants live in constants/navigationconstants.json
+
+**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 and below, only 1 mod can edit the constants.**
+
+TODO
+
+## Miscellaneous Information and Notes
+
+### Text Formatting
+
+Some fields, usually descriptions, support text formatting. The following options are available:
+
+- `\r\n` for line breaks ↩
+- `[text]` for green text
+- `<i>text</i>` for *italics*
+- `<b>text</b>` for **bold**
+- Possibly more HTML-style tags
+
+### Image Formatting
+
+Image filenames should be the base name of the image, excluding the extension (.png) and context-specific suffixes like 'gaz' or 'small', which are automatically added by the game. For example, if your images are named "myimage.png", "myimagesmall.png" and "myimagegaz.png" you would specify just "myimage" as the filename in your JSON.
+
+### Id Availability
+
+To ensure compatibility and prevent conflicts, it's recommended to use Id numbers above 600000 for custom content. All vanilla game Ids are below this threshold (with the highest being 561528). The maximum allowable Id value is 2,147,483,647 (MaxInt).
