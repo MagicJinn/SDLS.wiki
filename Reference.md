@@ -20,7 +20,7 @@ Fields in other components that use the events component:
 | Urgency | How urgent the event is and whether you can avoid it. Set to "Must" to autofire and remove the "Perhaps Not" button. |
 | QualitiesAffected | An array of QualitiesAffected entries which determines which qualities this event affects and how. Cannot be set on a non-autofire root event. |
 | QualitiesRequired | An array of QualitiesRequired entries which determines which qualities this event requires. |
-| ChildBranches | All events that can fire from this event. Accepts an array of event entries. |
+| ChildBranches | All events that can fire from this event. Accepts a ChildBranches entry. |
 | MoveToAreaId | The Id of the area to which the character should be moved when this event fires. Must be zero for non-autofire root events. |
 | SwitchToSetting | Changes the characters' Setting value when this event fires. Can be used to change the availability of events. Cannot be set to a non-null value on non-autofire root events. Accepts an empty SwitchToSetting entry with an Id. `{"Id":number}`. |
 | LimitedToArea | The area this event is able to appear in. Accepts an empty LimitedToArea entry with an Id. `{"Id":number}` |
