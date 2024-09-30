@@ -4,7 +4,7 @@ Components will be referred to by their internal names, regardless of singular o
 
 Events represent stories and are the main way you interact with the game. They are organized in a tree-like structure, with events leading to their child events. When you see an event displayed at a location in the game, it's called a storylet. Events live in entities/events.json.
 
-Fields in other components that use the events component:
+Fields in other components that use/reference the events component:
 
 - LinkToEvent
 - DefaultEvent
@@ -14,8 +14,8 @@ Fields in other components that use the events component:
 - UseEvent
 
 | Field | Description |
-|-|-|
-| Id | The unique Id of the event. See <a href="#id-availability">Id availability</a> for availability.|
+| - | - |
+| Id | The unique Id of the event. See <a href="#id-availability">Id availability</a> for availability. |
 | Name | The name of the event. |
 | Description | The text body/description of this event. See <a href="#text-formatting">text formatting</a> for formatting options. |
 | Image | The filename of the image associated with this event. See <a href="#image-formatting">image formatting</a>. |
@@ -28,8 +28,8 @@ Fields in other components that use the events component:
 | LimitedToArea | The area this event is able to appear in. Accepts an empty LimitedToArea component with an Id. `{"Id":number}` |
 | Setting | The setting this event can appear in. Similar but different to LimitedToArea (additional documentation needed). |
 | ExoticEffects | The exotic effect to execute when exiting the event. Format is `"[ACTION],parameter1,parameter2,..."`.<br>Options:<br>- "[CHANGE_TERRAIN],`Location`/`OldTileName`,`Location`/`NewTileName`" <sup>(used in Hunter's Keep's and the Zeppelins' transformation)</sup><br>- "[MOVE_TO_PORT],`PortName`"<br>- "[GAME_END_EFFECT_WIN]"<br>- "[GAME_END_EFFECT_LOSE]"<br>- "[SELECT_AVATAR]" <sup>(used after picking an "Addressed As")</sup><br>- "[SELECT_LEGACY]"<br>- "[SPAWN_BEASTIE],`EnemyName`"<br>- "[FIGHT_BEASTIE],`EnemyName`" <sup>Possibly a remnant of the old combat system(?)</sup><br>- "[CHANGE_CURRENT_SHIP]" |
-| Ordering | Where in the list of all events this one should go. Higher numbers mean it's higher in the order. |
-| LinkToEvent | The event this event should link to upon pressing the continue button. Accepts an empty event component with an Id. `{"Id":number}` |
+| Ordering | Where in the list of all events this one should go. Higher numbers are displayed first. |
+| LinkToEvent | The event this event should link to upon pressing the continue button. Accepts an empty LinkToEvent component with an Id. `{"Id":number}` |
 | Deck | Determines whether certain events are always available, or only available sometimes, dependant on Distribution. Accepts "Always" or "Sometimes". Required field for all root events. |
 | Distribution | Determines how frequent an event is if the Availability of its Deck is Sometimes. Accepts a number between 1 and 100. |
 | Category | Determines the storylet color and some special effects. Options:<br>- "Unspecialised"<sup>(default)</sup><br>- "Ambition" <sup>(silver)</sup><br>- "Episodic" <sup>(Plays a transition sound, stops music. Bronze.)</sup><br>- "QuesticleStart" <sup>(Plays a transition sound, stops music. Red.)</sup><br>- "QuesticleEnd" <sup>(bronze)</sup><br>- "Gold" <sup>(gold)</sup><br>- "Seasonal" <sup>(blue)</sup> |
@@ -39,7 +39,7 @@ Fields in other components that use the events component:
 
 Qualities represent goods, statuses, progression, ships, and much more. Basically, if you can "have" it, it's a quality. Qualities live in entities/qualities.json.
 
-Fields in other components that use the quality component:
+Fields in other components that use/reference the quality component:
 
 - AssignToSlot
 - AssociatedQuality
@@ -47,28 +47,28 @@ Fields in other components that use the quality component:
 - Quality
 
 | Field | Description |
-|-|-|
-| Id | Unique Id of the quality. See <a href="#id-availability">Id availability</a> for availability. |
-| Name | Name of the quality. Some names are used as Identifiers, so changing them may cause issues. Examples include: `Luck`, `Memoirs: Your Past`, `Addressed As`, `A stranger`, `Memoirs: Quality of Lodgings`, `Hull`, `Terror`, `Almost Safe`. Possibly more. |
+| - | - |
+| Id | The unique Id of the quality. See <a href="#id-availability">Id availability</a> for availability. |
+| Name | The name of the quality. Some names are used as Identifiers, so changing them may cause issues. Examples include: `Luck`, `Memoirs: Your Past`, `Addressed As`, `A stranger`, `Memoirs: Quality of Lodgings`, `Hull`, `Terror`, `Almost Safe`. Possibly more. |
 | Description | The text displayed when hovering over the quality in the Gazetteer. See <a href="#text-formatting">text formatting</a> for formatting options. |
 | Image | Name of the image file in the images folder. See <a href="#image-formatting">image formatting</a>. |
 | Notes | Unused, but can be used for personal notes. |
 | Tag | Used to tag DLC for display on account management screen. Useful for organizing your mod. |
 | Enhancements | Array of qualities whose values this quality alters when equipped. Requires an empty AssociatedQuality with an Id, and a Level. Enhancements do nothing when the quality is not equipped. |
 | AvailableAt | Adds a tooltip to the quality viewable on hover. Unsupported for the goods category (?). Example: Unrecruited officers. |
-| Ordering | Determines position in lists. Lower numbers come first. |
-| AssignToSlot | Slot to which quality can be assigned/equipped. Accepts an empty quality component with the Id of the slot. `{"Id": number}` |
+| Ordering | Determines position in lists. Lower numbers are displayed first. |
+| AssignToSlot | Slot to which quality can be assigned/equipped. Accepts an empty AssignToSlot component with the Id of the slot. `{"Id": number}` |
 | Persistent | Whether the quality persists between captains. |
-| UseEvent | Event triggered by interacting with this quality. Requires an empty event with an Id. `{"Id":number}` |
-| DifficultyTestType | Determines success chance calculation method. Accepts two values:<br>- "Broad": `((QualityLevel * DifficultyScaler) / DifficultyLevel)`% chance of success.<br>- "Narrow": `(50 + DifficultyScaler(QualityLevel - DifficultyLevel))`% or 10% chance of success, whichever is higher. |
+| UseEvent | Event triggered by interacting with this quality. Requires an empty UseEvent component with an Id. `{"Id":number}` |
+| DifficultyTestType | Determines success chance calculation method. Accepts "Broad" and "Narrow". See <a href="#qualitiesrequired">QualitiesRequired</a>.|
 | DifficultyScaler | Used in success chance calculations. |
 | AllowedOn | Determines what kind of possessor can hold this quality. "User" is for special things like DLC related qualities. The default is "Character" for most qualities. |
 | Nature | The general class of a quality. "Thing", "Status" or "Unspecified". |
 | Category - Status | More specific classification of quality type when Nature is "Status". Possible values:<br> - Unspecified<br> - Circumstance <sup>Example: [Romance: an Affair with...](https://sunlesssea.fandom.com/wiki/Romance:_an_Affair_with...)</sup><br> - Story<br> - Progress <sup>Example: [Progress Of A Nation](https://sunlesssea.fandom.com/wiki/Progress_Of_A_Nation)</sup><br> - Quest <sup>Only used by [Searching for a Hero](https://sunlesssea.fandom.com/wiki/Scrimshander:_Ivory_Archives:_Searching_for_a_Hero)</sup><br> - Accomplishment <sup>Example: [Scion](https://sunlesssea.fandom.com/wiki/Scion)</sup><br> - BasicAbility <sup>Example: [Crew](https://sunlesssea.fandom.com/wiki/Crew)</sup><br> - SpecificAbility <sup>Only used by [Luck](https://sunlesssea.fandom.com/wiki/Luck)</sup><br> - MinorLateral <sup>Only used by [Addressed As](https://sunlesssea.fandom.com/wiki/Addressed_As)</sup><br> These will determine certain attributes of the quality, such as where it is displayed. |
 | Category - Thing | More specific classification of quality type when Nature is "Thing". Possible values:<br> - Companion<br> - Goods<br> - Ship<br> - Curiosity<br> These will determine certain attributes of the quality, such as whether it takes up hold space. |
-| LevelDescriptionText | Unique descriptions for different quality levels. Format: `"level\|description~level\|description"`. Example: [Something Awaits You](https://sunlesssea.fandom.com/wiki/Something_Awaits_You). |
-| ChangeDescriptionText | Text displayed in the Gazetteer when quality changes. Format: `"level\|description~level\|description"`. Example: [Something Awaits You](https://sunlesssea.fandom.com/wiki/Something_Awaits_You). |
-| LevelImageText | Changes the image based on level. Format: `"level\|image~level\|image"`. Example: [Memoirs: Your Own Sweet Skin](https://sunlesssea.fandom.com/wiki/Memoirs:_Your_Own_Sweet_Skin). |
+| LevelDescriptionText | Unique descriptions for different quality levels. Format: `"level\ | description~level\ | description"`. Example: [Something Awaits You](https://sunlesssea.fandom.com/wiki/Something_Awaits_You). |
+| ChangeDescriptionText | Text displayed in the Gazetteer when quality changes. Format: `"level\ | description~level\ | description"`. Example: [Something Awaits You](https://sunlesssea.fandom.com/wiki/Something_Awaits_You). |
+| LevelImageText | Changes the image based on level. Format: `"level\ | image~level\ | image"`. Example: [Memoirs: Your Own Sweet Skin](https://sunlesssea.fandom.com/wiki/Memoirs:_Your_Own_Sweet_Skin). |
 | UsePyramidNumbers | Attaches levelling system to qualities. Not supported for the Goods category. Example: [Favours: Antiquarian](https://sunlesssea.fandom.com/wiki/Favours:_Antiquarian). |
 | PyramidNumberIncreaseLimit | Linked to UsePyramidNumbers. Level cap past which quality must increase by the level cap per level gained. |
 | Cap | Maximum possible level for a quality. Not supported for Goods category. Examples include Stats and Terror. |
@@ -90,14 +90,38 @@ Fields in other components that use the quality component:
 
 ChildBranches represent the choices available within the story tree of an event. Each ChildBranches component appears as an option when viewing an event. ChildBranches live inside events in entities/events.json.
 
-|Field|Description|
-|-|-|
-|DefaultEvent| The event that fires if you lose the branch's challenge, or none is provided. Accepts an events component.|
-|RareDefaultEvent| An alternate event that fires based on RareDefaultEventChance. Accepts an events component.|
-|RareDefaultEventChance| The chance RareDefaultEvent fires, between 1 and 100.|
-|SuccessEvent| The event that fires if you succeed at the branch's challenge, or none is provided. Accepts an events component.|
-|RareSuccessEvent| An alternate event that fires based on RareSuccessEventChance. Accepts an events component.|
-|RareSuccessEventChance| The chance RareSuccessEvent fires, between 1 and 100.|
+| Field | Description |
+| - | - |
+| Id | The unique Id of the branch. See <a href="#id-availability">Id availability</a> for availability. |
+| Name | The name of the branch. |
+| Description | The description of the branch.See <a href="#text-formatting">text formatting</a> for formatting options. |
+| DefaultEvent | The event that fires if you lose the branch's challenge, or none is provided. Accepts an events component. |
+| RareDefaultEvent | An alternate event that fires based on RareDefaultEventChance. Accepts an events component. |
+| RareDefaultEventChance | The chance RareDefaultEvent fires, between 1 and 100 (inclusive). |
+| SuccessEvent | The event that fires if you succeed at the branch's challenge, or none is provided. Accepts an events component. |
+| RareSuccessEvent | An alternate event that fires based on RareSuccessEventChance. Accepts an events component. |
+| RareSuccessEventChance | The chance RareSuccessEvent fires, between 1 and 100 (inclusive). |
+| QualitiesRequired | The qualities necessary for this event. This can include:<br>- qualities required for the event to be visible.<br>- qualities required to activate the event.<br>- qualities utilized in the event's challenge.<br>All of these can be used simultaneously. |
+| ButtonText | Text displayed on the button of this branch, instead of `Go` and `Locked` if omitted. |
+| Ordering | Determines the position of this branch in the list of options. Lower numbers are displayed first. |
+| Archived | Makes the event completely invisible forever (You most likely won't use this). |
+
+## QualitiesRequired
+
+temp
+
+| Field | Description |
+| - | - |
+| DifficultyLevel | Used in determining the chance of success based on the AssociatedQuality's DifficultyTestType and DifficultyScaler. The chance of success is calculated as follows:<br>- Narrow: `(50 + DifficultyScaler(QualityLevel - DifficultyLevel))`% or 10%, whichever is higher.<br>- Broad: `((QualityLevel * DifficultyScaler) / DifficultyLevel)`% chance of success. |
+| DifficultyLevelAdvanced | Determines the chance of success based on the number returned by evaluating an expression. See [here](https://docs.microsoft.com/en-us/dotnet/api/system.data.datacolumn.expression?view=net-5.0&viewFallbackFrom=net-3.5) for general C# expression formatting. Additionally, there are three unique expressions which can be used:<br>- `[d:int]` - generates a random number between 1 and int (inclusive)<br>- `[q:Id]` - gets the effective level of the quality with Id int. The effective level is the level of a quality including all temporary enhancements, like those from officers.<br>- `[qb:Id]` - gets the unmodified level of the quality with Id int. The unmodified level is the level of a quality not including any temporary enhancements. |
+| VisibleWhenRequirementFailed | Whether or not to display the branch for which this is a requirement if the character does not meet it. |
+| MinLevel | The minimum level at which the associated quality can be for the character to meet this requirement, inclusive. |
+| MaxLevel | The maximum level at which the associated quality can be for the character to meet this requirement, inclusive. |
+| MinAdvanced | Advanced expression for minimum level, uses same expression conventions as DifficultyLevelAdvanced. |
+| MaxAdvanced | Advanced expression for maximum level, uses same expression conventions as DifficultyLevelAdvanced. |
+| AssociatedQuality | Assigned during hydration (leave this as null). |
+| AssociatedQualityId | The ID with which to get the associated quality during hydration. |
+| Id | The unique ID of the BranchQRequirement. |
 
 ## Exchanges
 
