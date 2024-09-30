@@ -1,3 +1,5 @@
+Components will be referred to by their internal names, regardless of singular or plural forms. For instance, qualities.json contains qualities components. Some components may directly reference another component, such as DefaultEvent, which is a direct reference to events, but they will be referred to by their base name instead of what they reference. The capitalization of components will always align with their internal names, except when derived from filenames, which may have context-based capitalization. For example, events.json > Events, UseEvent > UseEvent
+
 ## Events
 
 Events represent stories and are the main way you interact with the game. They are organized in a tree-like structure, with events leading to their child events. When you see an event displayed at a location in the game, it's called a storylet. Events live in entities/events.json.
@@ -18,20 +20,20 @@ Fields in other components that use the events component:
 | Description | The text body/description of this event. See <a href="#text-formatting">text formatting</a> for formatting options. |
 | Image | The filename of the image associated with this event. See <a href="#image-formatting">image formatting</a>. |
 | Urgency | How urgent the event is and whether you can avoid it. Set to "Must" to autofire and remove the "Perhaps Not" button. |
-| QualitiesAffected | An array of QualitiesAffected entries which determines which qualities this event affects and how. Cannot be set on a non-autofire root event. |
-| QualitiesRequired | An array of QualitiesRequired entries which determines which qualities this event requires. |
-| ChildBranches | All events that can fire from this event. Accepts an array of ChildBranches entries. |
+| QualitiesAffected | An array of QualitiesAffected components which determines which qualities this event affects and how. Cannot be set on a non-autofire root event. |
+| QualitiesRequired | An array of QualitiesRequired components which determines which qualities this event requires. |
+| ChildBranches | All events that can fire from this event. Accepts an array of ChildBranches components. |
 | MoveToAreaId | The Id of the area to which the character should be moved when this event fires. Must be zero for non-autofire root events. |
-| SwitchToSetting | Changes the characters' Setting value when this event fires. Can be used to change the availability of events. Cannot be set to a non-null value on non-autofire root events. Accepts an empty SwitchToSetting entry with an Id. `{"Id":number}`. |
-| LimitedToArea | The area this event is able to appear in. Accepts an empty LimitedToArea entry with an Id. `{"Id":number}` |
+| SwitchToSetting | Changes the characters' Setting value when this event fires. Can be used to change the availability of events. Cannot be set to a non-null value on non-autofire root events. Accepts an empty SwitchToSetting component with an Id. `{"Id":number}`. |
+| LimitedToArea | The area this event is able to appear in. Accepts an empty LimitedToArea component with an Id. `{"Id":number}` |
 | Setting | The setting this event can appear in. Similar but different to LimitedToArea (additional documentation needed). |
 | ExoticEffects | The exotic effect to execute when exiting the event. Format is `"[ACTION],parameter1,parameter2,..."`.<br>Options:<br>- "[CHANGE_TERRAIN],`Location`/`OldTileName`,`Location`/`NewTileName`" <sup>(used in Hunter's Keep's and the Zeppelins' transformation)</sup><br>- "[MOVE_TO_PORT],`PortName`"<br>- "[GAME_END_EFFECT_WIN]"<br>- "[GAME_END_EFFECT_LOSE]"<br>- "[SELECT_AVATAR]" <sup>(used after picking an "Addressed As")</sup><br>- "[SELECT_LEGACY]"<br>- "[SPAWN_BEASTIE],`EnemyName`"<br>- "[FIGHT_BEASTIE],`EnemyName`" <sup>Possibly a remnant of the old combat system(?)</sup><br>- "[CHANGE_CURRENT_SHIP]" |
 | Ordering | Where in the list of all events this one should go. Higher numbers mean it's higher in the order. |
-| LinkToEvent | The event this event should link to upon pressing the continue button. Accepts an empty event entry with an Id. `{"Id":number}` |
+| LinkToEvent | The event this event should link to upon pressing the continue button. Accepts an empty event component with an Id. `{"Id":number}` |
 | Deck | Determines whether certain events are always available, or only available sometimes, dependant on Distribution. Accepts "Always" or "Sometimes". Required field for all root events. |
 | Distribution | Determines how frequent an event is if the Availability of its Deck is Sometimes. Accepts a number between 1 and 100. |
 | Category | Determines the storylet color and some special effects. Options:<br>- "Unspecialised"<sup>(default)</sup><br>- "Ambition" <sup>(silver)</sup><br>- "Episodic" <sup>(Plays a transition sound, stops music. Bronze.)</sup><br>- "QuesticleStart" <sup>(Plays a transition sound, stops music. Red.)</sup><br>- "QuesticleEnd" <sup>(bronze)</sup><br>- "Gold" <sup>(gold)</sup><br>- "Seasonal" <sup>(blue)</sup> |
-| LogInJournalAgainstQuality | Should technically create a log entry based on this event and the specified quality, but this is untested. |
+| LogInJournalAgainstQuality | Should technically create a log component based on this event and the specified quality, but this is untested. |
 
 ## Qualities
 
@@ -55,7 +57,7 @@ Fields in other components that use the quality component:
 | Enhancements | Array of qualities whose values this quality alters when equipped. Requires an empty AssociatedQuality with an Id, and a Level. Enhancements do nothing when the quality is not equipped. |
 | AvailableAt | Adds a tooltip to the quality viewable on hover. Unsupported for the goods category (?). Example: Unrecruited officers. |
 | Ordering | Determines position in lists. Lower numbers come first. |
-| AssignToSlot | Slot to which quality can be assigned/equipped. Accepts an empty quality entry with the Id of the slot. `{"Id": number}` |
+| AssignToSlot | Slot to which quality can be assigned/equipped. Accepts an empty quality component with the Id of the slot. `{"Id": number}` |
 | Persistent | Whether the quality persists between captains. |
 | UseEvent | Event triggered by interacting with this quality. Requires an empty event with an Id. `{"Id":number}` |
 | DifficultyTestType | Determines success chance calculation method. Accepts two values:<br>- "Broad": `((QualityLevel * DifficultyScaler) / DifficultyLevel)`% chance of success.<br>- "Narrow": `(50 + DifficultyScaler(QualityLevel - DifficultyLevel))`% or 10% chance of success, whichever is higher. |
@@ -84,19 +86,40 @@ Fields in other components that use the quality component:
 </details>
 </details>
 
+## ChildBranches
+
+ChildBranches represent the choices available within the story tree of an event. Each ChildBranches component appears as an option when viewing an event. ChildBranches live inside events in entities/events.json.
+
+|Field|Description|
+|-|-|
+|DefaultEvent| The event that fires if you lose the branch's challenge, or none is provided. Accepts an events component.|
+|RareDefaultEvent| An alternate event that fires based on RareDefaultEventChance. Accepts an events component.|
+|RareDefaultEventChance| The chance RareDefaultEvent fires, between 1 and 100.|
+|SuccessEvent| The event that fires if you succeed at the branch's challenge, or none is provided. Accepts an events component.|
+|RareSuccessEvent| An alternate event that fires based on RareSuccessEventChance. Accepts an events component.|
+|RareSuccessEventChance| The chance RareSuccessEvent fires, between 1 and 100.|
+
+## Exchanges
+
+Exchanges represent shops and the shipyard. Shops sell goods and curiosity qualities, and shipyards sell ships! Exchanges live in entities/exchanges.json.
+
+TODO
+
+**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the exchanges/shops.**
+
 ## Combat Constants
 
-Combat Constants live in constants/combatconstants.json
+Combat Constants live in constants/combatconstants.json.
 
-**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 and below, only 1 mod can edit the constants.**
+**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the constants.**
 
 TODO
 
 ## Navigation Constants
 
-Navigation Constants live in constants/navigationconstants.json
+Navigation Constants live in constants/navigationconstants.json.
 
-**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 and below, only 1 mod can edit the constants.**
+**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the constants.**
 
 TODO
 
