@@ -92,7 +92,6 @@ ChildBranches represent the choices available within the story tree of an event.
 
 |Field|Description|
 |-|-|
-|Id|The unique Id of the branch. See <a href="#id-availability">Id availability</a> for availability.|
 |Name|The name of the branch.|
 |Description|The description of the branch.See <a href="#text-formatting">text formatting</a> for formatting options.|
 |DefaultEvent|The event that fires if you lose the branch's challenge, or none is provided. Accepts an events component.|
