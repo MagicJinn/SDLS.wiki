@@ -108,24 +108,28 @@ ChildBranches represent the choices available within the story tree of an event.
 
 ## QualitiesRequired
 
-temp
+QualitiesRequired represents all the qualities the player must posess to interact with an event, and at what level. QualitiesRequired can be used to add an event challenge, gate access to an event or completely hide it. QualitiesRequired live inside a ChildBranch, as an array of entries.
 
 |Field|Description|
 |-|-|
-|DifficultyLevel|Used in determining the chance of success based on the AssociatedQuality's DifficultyTestType and DifficultyScaler. The chance of success is calculated as follows:<br>- Narrow: `(50 + DifficultyScaler(QualityLevel - DifficultyLevel))`% or 10%, whichever is higher.<br>- Broad: `((QualityLevel * DifficultyScaler) / DifficultyLevel)`% chance of success.|
-|DifficultyLevelAdvanced|Determines the chance of success based on the number returned by evaluating an expression. See [the C# documentation](https://docs.microsoft.com/en-us/dotnet/api/system.data.datacolumn.expression?view=net-5.0&viewFallbackFrom=net-3.5) for general expression formatting. Additionally, there are three unique expressions which can be used:<br>- `[d:int]` - generates a random number between 1 and int (inclusive)<br>- `[q:Id]` - gets the effective level of the quality with Id int. The effective level is the level of a quality including all temporary enhancements, like those from officers.<br>- `[qb:Id]` - gets the unmodified level of the quality with Id int. The unmodified level is the level of a quality not including any temporary enhancements.|
-|VisibleWhenRequirementFailed|Whether or not to display the branch for which this is a requirement if the character does not meet it.|
-|MinLevel|The minimum level at which the associated quality can be for the character to meet this requirement, inclusive.|
-|MaxLevel|The maximum level at which the associated quality can be for the character to meet this requirement, inclusive.|
-|MinAdvanced|Advanced expression for minimum level, uses same expression conventions as DifficultyLevelAdvanced.|
-|MaxAdvanced|Advanced expression for maximum level, uses same expression conventions as DifficultyLevelAdvanced.|
-|AssociatedQuality|Assigned during hydration (leave this as null).|
-|AssociatedQualityId|The ID with which to get the associated quality during hydration.|
-|Id|The unique ID of the BranchQRequirement.|
+|DifficultyLevel|Used in the formula for determining the chance of success based on the AssociatedQuality's DifficultyTestType and DifficultyScaler. The chance of success is calculated as follows:<br>- Narrow: `(50 + DifficultyScaler(QualityLevel - DifficultyLevel))`% or 10%, whichever is higher.<br>- Broad: `((QualityLevel * DifficultyScaler) / DifficultyLevel)`% chance of success.|
+|DifficultyLevelAdvanced|Determines the chance of success based on the number returned by evaluating an expression. See <a href="#advanced-expression">Advanced Expression</a>.|
+|VisibleWhenRequirementFailed|Whether or not to display the branch if the quality requirement is not met.|
+|MinLevel|The minimum level of the quality required (inclusive).|
+|MaxLevel|The maximum level of the quality required (inclusive).|
+|MinAdvanced|Advanced expression for minimum level. See <a href="#advanced-expression">Advanced Expression</a>.|
+|MaxAdvanced|Advanced expression for maximum level. See <a href="#advanced-expression">Advanced Expression</a>.|
+|AssociatedQualityId|The Id of the associated quality.|
+
+## QualitiesAffected
+
+|Field|Description|
+|-|-|
+|||
 
 ## Exchanges
 
-Exchanges represent shops and the shipyard. Shops sell goods and curiosity qualities, and shipyards sell ships! Exchanges live in entities/exchanges.json.
+Exchanges represent shops and, surprisingly, the shipyard. Shops sell goods and curiosity qualities, and shipyards sell ships! Exchanges live in entities/exchanges.json.
 
 TODO
 
@@ -166,3 +170,12 @@ Image filenames should be the base name of the image, excluding the extension (.
 ### Id Availability
 
 To ensure compatibility and prevent conflicts, it's recommended to use Id numbers above 600000 for custom content. All vanilla game Ids are below this threshold (with the highest being 561528). The maximum allowable Id value is 2,147,483,647 (MaxInt).
+
+### Advanced Expression
+
+Determines the chance of success based on the number returned by evaluating an expression. There are three custom expressions that can be used:
+
+- `[d:int]` - generates a random number between 1 and int (inclusive).
+- `[q:Id]` - gets the effective level of the quality with the given Id. This includes any temporary enhancements, like those of officers and equipment.
+- `[qb:Id]` - gets the unmodified level of the quality with the given Id. This does not include any temporary enhancements.
+  
