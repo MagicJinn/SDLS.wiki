@@ -112,6 +112,7 @@ QualitiesRequired represents all the qualities the player must posess to interac
 
 |Field|Description|
 |-|-|
+|AssociatedQualityId|The Id of the associated quality.|
 |DifficultyLevel|Used in the formula for determining the chance of success based on the AssociatedQuality's DifficultyTestType and DifficultyScaler. The chance of success is calculated as follows:<br>- Narrow: `(50 + DifficultyScaler(QualityLevel - DifficultyLevel))`% or 10%, whichever is higher.<br>- Broad: `((QualityLevel * DifficultyScaler) / DifficultyLevel)`% chance of success.|
 |DifficultyLevelAdvanced|Determines the chance of success based on the number returned by evaluating an expression. See <a href="#advanced-expression">Advanced Expression</a>.|
 |VisibleWhenRequirementFailed|Whether or not to display the branch if the quality requirement is not met.|
@@ -119,13 +120,21 @@ QualitiesRequired represents all the qualities the player must posess to interac
 |MaxLevel|The maximum level of the quality required (inclusive).|
 |MinAdvanced|Advanced expression for minimum level. See <a href="#advanced-expression">Advanced Expression</a>.|
 |MaxAdvanced|Advanced expression for maximum level. See <a href="#advanced-expression">Advanced Expression</a>.|
-|AssociatedQualityId|The Id of the associated quality.|
 
 ## QualitiesAffected
 
+QualitiesAffected represent all the qualities that will be altered as a result of the current ChildBranches event, and by how much.
+
 |Field|Description|
 |-|-|
-|||
+|AssociatedQualityId|The Id of the associated quality.|
+|Level|The level by which to change the quality.|
+|ChangeByAdvanced|Changes the level of the quality by the result of an expression. Overrides Level if non-null. See <a href="#advanced-expression">Advanced Expression</a>.|
+|SetToExactly|Sets the level of the quality to this value. Overrides ChangeByAdvanced and Level if non-null.|
+|SetToExactlyAdvanced|Sets the level of the quality to the result of an expression. Overrides all other level change fields if non-null. See <a href="#advanced-expression">Advanced Expression</a>.|
+|OnlyIfAtLeast|Only execute the effect if the quality’s level is at or above this number.|
+|OnlyIfNoMoreThan|Only execute this effect if the quality’s level is at or below this number.|
+|ForceEquip|Automatically equips the quality if it is a (Nature -) Thing and has a valid EquipToSlot entry.|
 
 ## Exchanges
 
