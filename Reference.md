@@ -162,6 +162,10 @@ TODO
 
 ## Miscellaneous Information and Notes
 
+### Id Availability
+
+To ensure compatibility and prevent conflicts, it's recommended to use Id numbers above 600000 for custom content. All vanilla game Ids are below this threshold (with the highest being 561528). The maximum allowable Id value is 2,147,483,647 (MaxInt).
+
 ### Text Formatting
 
 Some fields, usually descriptions, support text formatting. The following options are available:
@@ -175,10 +179,6 @@ Some fields, usually descriptions, support text formatting. The following option
 ### Image Formatting
 
 Image filenames should be the base name of the image, excluding the extension (.png) and context-specific suffixes like 'gaz' or 'small', which are automatically added by the game. For example, if your images are named "myimage.png", "myimagesmall.png" and "myimagegaz.png" you would specify just "myimage" as the filename in your JSON.
-
-### Id Availability
-
-To ensure compatibility and prevent conflicts, it's recommended to use Id numbers above 600000 for custom content. All vanilla game Ids are below this threshold (with the highest being 561528). The maximum allowable Id value is 2,147,483,647 (MaxInt).
 
 ### Advanced Expression
 
