@@ -24,7 +24,7 @@ Any component that references events *does not* require an Id, except for LinkTo
 |Urgency|How urgent the event is and whether you can avoid it. Set to "Must" to autofire and remove the "Perhaps Not" button.|
 |QualitiesAffected|An array of QualitiesAffected components which determines which qualities this event affects and how. Cannot be set on a non-autofire root event.|
 |QualitiesRequired|An array of QualitiesRequired components which determines which qualities this event requires.|
-|ChildBranches|All events that can fire from this event. Accepts an array of ChildBranches components.|
+|ChildBranches|All options that can fire from this event. Accepts an array of ChildBranches components.|
 |MoveToAreaId|The Id of the area to which the character should be moved when this event fires. Must be zero for non-autofire root events.|
 |SwitchToSetting|Changes the characters' Setting value when this event fires. Can be used to change the availability of events. Cannot be set to a non-null value on non-autofire root events. Accepts an empty SwitchToSetting component with an Id. `{"Id":number}`.|
 |LimitedToArea|The area this event is able to appear in. Accepts an empty LimitedToArea component with an Id. `{"Id":number}`|
@@ -36,6 +36,8 @@ Any component that references events *does not* require an Id, except for LinkTo
 |Distribution|Determines how frequent an event is if the Availability of its Deck is Sometimes. Accepts a number between 1 and 100.|
 |Category|Determines the storylet color and some special effects. Options:<br>- "Unspecialised"<sup>(default)</sup><br>- "Ambition" <sup>(silver)</sup><br>- "Episodic" <sup>(Plays a transition sound, stops music. Bronze.)</sup><br>- "QuesticleStart" <sup>(Plays a transition sound, stops music. Red.)</sup><br>- "QuesticleEnd" <sup>(bronze)</sup><br>- "Gold" <sup>(gold)</sup><br>- "Seasonal" <sup>(blue)</sup>|
 |LogInJournalAgainstQuality|Should technically create a log component based on this event and the specified quality, but this is untested.|
+
+**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit any title event.**
 
 ## Qualities
 
@@ -139,11 +141,17 @@ QualitiesAffected represent all the qualities that will be altered as a result o
 
 ## Exchanges
 
-Exchanges represent shops and, surprisingly, the shipyard. Shops sell goods and curiosity qualities, and shipyards sell ships! Exchanges live in entities/exchanges.json.
+Exchanges represents all shops (and surprisingly, the shipyard) in a port. Shops sell goods and curiosity qualities, and shipyards sell ships! Exchanges live in entities/exchanges.json.
+
+|Field|Description|
+|-|-|
+|Name|The name displayed at the top of the shops tab.|
+|Description|The text body/description displayed below the shops tab name. See <a href="#text-formatting">text formatting</a> for formatting options.|
+|Shops|Every single individual shop that is available at the current port. Accepts an array of Shops entries.|
 
 TODO
 
-**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the exchanges/shops.**
+**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the exchanges at any particular port.**
 
 ## Combat Constants
 
