@@ -13,6 +13,8 @@ Fields in other components that use/reference the events component:
 - RareSuccessEvent
 - UseEvent
 
+Any component that references events *does not* require an Id, except for LinkToEvent and UseEvent, which *only* require an Id.
+
 |Field|Description|
 |-|-|
 |Id|The unique Id of the event. See <a href="#id-availability">Id availability</a> for availability.|
@@ -94,11 +96,11 @@ ChildBranches represent the choices available within the story tree of an event.
 |-|-|
 |Name|The name of the branch.|
 |Description|The description of the branch.See <a href="#text-formatting">text formatting</a> for formatting options.|
-|DefaultEvent|The event that fires if you lose the branch's challenge, or none is provided. Accepts an events component.|
-|RareDefaultEvent|An alternate event that fires based on RareDefaultEventChance. Accepts an events component.|
+|DefaultEvent|The event that fires if you lose the branch's challenge, or none is provided. Accepts a DefaultEvent component.|
+|RareDefaultEvent|An alternate event that fires based on RareDefaultEventChance. Accepts a RareDefaultEvent component.|
 |RareDefaultEventChance|The chance RareDefaultEvent fires, between 1 and 100 (inclusive).|
-|SuccessEvent|The event that fires if you succeed at the branch's challenge, or none is provided. Accepts an events component.|
-|RareSuccessEvent|An alternate event that fires based on RareSuccessEventChance. Accepts an events component.|
+|SuccessEvent|The event that fires if you succeed at the branch's challenge, or none is provided. Accepts a SuccessEvent component.|
+|RareSuccessEvent|An alternate event that fires based on RareSuccessEventChance. Accepts a RareSuccessEvent component.|
 |RareSuccessEventChance|The chance RareSuccessEvent fires, between 1 and 100 (inclusive).|
 |QualitiesRequired|The qualities necessary for this event. This can include:<br>- qualities required for the event to be visible.<br>- qualities required to activate the event.<br>- qualities utilized in the event's challenge.<br>All of these can be used simultaneously.|
 |ButtonText|Text displayed on the button of this branch, instead of `Go` and `Locked` if omitted.|
