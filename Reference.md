@@ -32,7 +32,7 @@ Any component that references events *does not* require an Id, except for LinkTo
 |LimitedToArea|The area this event is able to appear in. Accepts an empty LimitedToArea component with an Id. `{"Id":number}`|
 |Setting|The setting this event can appear in. Similar but different to LimitedToArea (additional documentation needed).|
 |ExoticEffects|The exotic effect to execute when exiting the event. Format is `"[ACTION],parameter1,parameter2,..."`.<br>Options:<br>- "[CHANGE_TERRAIN],`Location`/`OldTileName`,`Location`/`NewTileName`" <sup>(used in Hunter's Keep's and the Zeppelins' transformation)</sup><br>- "[MOVE_TO_PORT],`PortName`"<br>- "[GAME_END_EFFECT_WIN]"<br>- "[GAME_END_EFFECT_LOSE]"<br>- "[SELECT_AVATAR]" <sup>(used after picking an "Addressed As")</sup><br>- "[SELECT_LEGACY]"<br>- "[SPAWN_BEASTIE],`EnemyName`"<br>- "[FIGHT_BEASTIE],`EnemyName`" <sup>Possibly a remnant of the old combat system(?)</sup><br>- "[CHANGE_CURRENT_SHIP]"|
-|Ordering|Where in the list of all events this one should go. Higher numbers are displayed first.|
+|Ordering|Where in the list of all events this event will appear. Higher numbers are displayed first.|
 |LinkToEvent|The event this event should link to upon pressing the continue button. Accepts an empty LinkToEvent component with an Id. `{"Id":number}`|
 |Deck|Determines whether certain events are always available, or only available sometimes, dependant on Distribution. Accepts "Always" or "Sometimes". Required field for all root events.|
 |Distribution|Determines how frequent an event is if the Availability of its Deck is Sometimes. Accepts a number between 1 and 100.|
@@ -113,7 +113,7 @@ ChildBranches represent the choices available within the story tree of an event.
 
 ## QualitiesRequired
 
-QualitiesRequired represents all the qualities the player must posess to interact with an event, and at what level. QualitiesRequired can be used to add an event challenge, gate access to an event or completely hide it. QualitiesRequired live inside a ChildBranch, as an array of entries.
+QualitiesRequired represents all the qualities the player must posess to interact with an event, and at what level. QualitiesRequired can be used to add an event challenge, gate access to an event or completely hide it. QualitiesRequired live inside a ChildBranch, as an array of components.
 
 |Field|Description|
 |-|-|
@@ -149,7 +149,7 @@ Exchanges represents all shops (and surprisingly, the shipyard) in a port. Shops
 |-|-|
 |Name|The name displayed at the top of the shops tab.|
 |Description|The text body/description displayed below the shops tab name. See <a href="#text-formatting">text formatting</a> for formatting options.|
-|Shops|Every single individual shop that is available at the current port. Accepts an array of Shops entries.|
+|Shops|Every single individual shop that is available at the current port. Accepts an array of Shops components.|
 |SettingIds|An array of settings the exchanges will appear in. Used to enable/disable shops. Accepts a number corresponding to a setting. <sup>Example: [MARKET OF HUNGERS](https://sunlesssea.fandom.com/wiki/Iron_Republic#Shops)</sup>|
 
 **Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the exchanges at any particular port.**
@@ -157,6 +157,15 @@ Exchanges represents all shops (and surprisingly, the shipyard) in a port. Shops
 ## Shops
 
 Shops represent the individual shops in exchanges. Shops trade any arbitrary quality for another. Any ship quality being sold in a store will appear in the shipyard instead. Shops live inside exchanges in entities/exchanges.json
+
+|Field|Description|
+|-|-|
+|Name|The name of the shop.|
+|Image|The image of the shop. See <a href="#image-formatting">image formatting</a>.|
+|Description|The text body/description displayed below the shops name. See <a href="#text-formatting">text formatting</a> for formatting options.|
+|Ordering|Where in the list of all shops this one should go. Lower numbers are displayed first.|
+|Availabilities|Every single quality sold in the shop. Accepts an array of Availabilities components.|
+|Id|TODO TESTING|
 
 ## Combat Constants
 
