@@ -1,4 +1,6 @@
-Components will be referred to by their internal names, regardless of singular or plural forms. For instance, qualities.json contains qualities components. Some components may directly reference another component, such as DefaultEvent, which is a direct reference to events, but they will be referred to by their base name instead of what they reference. The capitalization of components will always align with their internal names, except when derived from filenames, which may have context-based capitalization. For example, events.json > Events, UseEvent > UseEvent
+This document provides a comprehensive reference for all components involved in modding Sunless Sea. It is specifically designed for use with SDLS and is not compatible with the vanilla version of Sunless Sea. This reference is heavily based on [the excellent reference document](https://docs.google.com/document/d/1mMTFE5HQ6c73m3H_VVRuq7ERKYx7t2imzDdDf2zyxoA) created by Exotico.
+
+Components will be referred to by their internal names, regardless of singular or plural forms. For example, qualities.json contains qualities components. Some components may directly reference another component, such as DefaultEvent, which is a direct reference to the events component, but they will be referred to by their base name instead of what they reference. The capitalization of components will always align with their internal names, except when derived from filenames, which may have context-based capitalization. For example, events.json > Events, UseEvent > UseEvent.
 
 ## Events
 
@@ -116,7 +118,7 @@ QualitiesRequired represents all the qualities the player must posess to interac
 |Field|Description|
 |-|-|
 |AssociatedQualityId|The Id of the associated quality.|
-|DifficultyLevel|Used in the formula for determining the chance of success based on the AssociatedQuality's DifficultyTestType and DifficultyScaler. The chance of success is calculated as follows:<br>- Narrow: `(50 + DifficultyScaler(QualityLevel - DifficultyLevel))`% or 10%, whichever is higher.<br>- Broad: `((QualityLevel * DifficultyScaler) / DifficultyLevel)`% chance of success.|
+|DifficultyLevel|Used in the formula for determining the chance of success based on the AssociatedQuality's DifficultyTestType and DifficultyScaler. The chance of success is calculated as follows:<br>- Narrow: `50 + DifficultyScaler(QualityLevel - DifficultyLevel)`% or 10%, whichever is higher.<br>- Broad: `(QualityLevel * DifficultyScaler) / DifficultyLevel`% chance of success.|
 |DifficultyLevelAdvanced|Determines the chance of success based on the number returned by evaluating an expression. See <a href="#advanced-expression">Advanced Expression</a>.|
 |VisibleWhenRequirementFailed|Whether or not to display the branch if the quality requirement is not met.|
 |MinLevel|The minimum level of the quality required (inclusive).|
@@ -148,10 +150,13 @@ Exchanges represents all shops (and surprisingly, the shipyard) in a port. Shops
 |Name|The name displayed at the top of the shops tab.|
 |Description|The text body/description displayed below the shops tab name. See <a href="#text-formatting">text formatting</a> for formatting options.|
 |Shops|Every single individual shop that is available at the current port. Accepts an array of Shops entries.|
-
-TODO
+|SettingIds|An array of settings the exchanges will appear in. Used to enable/disable shops. Accepts a number corresponding to a setting. <sup>Example: [MARKET OF HUNGERS](https://sunlesssea.fandom.com/wiki/Iron_Republic#Shops)</sup>|
 
 **Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the exchanges at any particular port.**
+
+## Shops
+
+Shops represent the individual shops in exchanges. Shops trade any arbitrary quality for another. Any ship quality being sold in a store will appear in the shipyard instead. Shops live inside exchanges in entities/exchanges.json
 
 ## Combat Constants
 
