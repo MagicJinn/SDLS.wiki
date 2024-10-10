@@ -28,7 +28,7 @@ Any component that references events *does not* require an Id, except for LinkTo
 |QualitiesRequired|An array of QualitiesRequired components which determines which qualities this event requires.|
 |ChildBranches|All options that can fire from this event. Accepts an array of ChildBranches components.|
 |MoveToAreaId|The Id of the area to which the character should be moved when this event fires. Must be zero for non-autofire root events.|
-|SwitchToSetting|Changes the characters' Setting value when this event fires. Can be used to change the availability of events. Cannot be set to a non-null value on non-autofire root events. Accepts an empty SwitchToSetting component with an Id. `{"Id":number}`.|
+|SwitchToSetting|Changes the characters' Setting value when this event fires. Cannot be set to a non-null value on non-autofire root events. Accepts an empty SwitchToSetting component with an Id. `{"Id":number}`.|
 |LimitedToArea|The area this event is able to appear in. Accepts an empty LimitedToArea component with an Id. `{"Id":number}`|
 |Setting|The setting this event can appear in. Similar but different to LimitedToArea (additional documentation needed).|
 |ExoticEffects|The exotic effect to execute when exiting the event. Format is `"[ACTION],parameter1,parameter2,..."`.<br>Options:<br>- "[CHANGE_TERRAIN],`Location`/`OldTileName`,`Location`/`NewTileName`" <sup>(used in Hunter's Keep's and the Zeppelins' transformation)</sup><br>- "[MOVE_TO_PORT],`PortName`"<br>- "[GAME_END_EFFECT_WIN]"<br>- "[GAME_END_EFFECT_LOSE]"<br>- "[SELECT_AVATAR]" <sup>(used after picking an "Addressed As")</sup><br>- "[SELECT_LEGACY]"<br>- "[SPAWN_BEASTIE],`EnemyName`"<br>- "[FIGHT_BEASTIE],`EnemyName`" <sup>Possibly a remnant of the old combat system(?)</sup><br>- "[CHANGE_CURRENT_SHIP]"|
@@ -150,7 +150,7 @@ Exchanges represents all shops (and surprisingly, the shipyard) in a port. Shops
 |Name|The name displayed at the top of the shops tab.|
 |Description|The text body/description displayed below the shops tab name. See <a href="#text-formatting">text formatting</a> for formatting options.|
 |Shops|Every single individual shop that is available at the current port. Accepts an array of Shops components.|
-|SettingIds|An array of settings the exchanges will appear in. Used to enable/disable shops. Accepts a number corresponding to a setting. <sup>Example: [MARKET OF HUNGERS](https://sunlesssea.fandom.com/wiki/Iron_Republic#Shops)</sup>|
+|SettingIds|An array of settings the exchanges will appear in. See <a href="#setting">Setting</a>. <sup>Example: [MARKET OF HUNGERS](https://sunlesssea.fandom.com/wiki/Iron_Republic#Shops)</sup>|
 
 **Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the exchanges at any particular port.**
 
@@ -165,7 +165,17 @@ Shops represent the individual shops in exchanges. Shops trade any arbitrary qua
 |Description|The text body/description displayed below the shops name. See <a href="#text-formatting">text formatting</a> for formatting options.|
 |Ordering|Where in the list of all shops this one should go. Lower numbers are displayed first.|
 |Availabilities|Every single quality sold in the shop. Accepts an array of Availabilities components.|
-|Id|TODO TESTING|
+
+## Availabilities
+
+Availaibilities represent individual qualities available in shops. Availabilities are sorted by Cost, with lowest being highest.
+
+|Field|Description|
+|-|-|
+|Quality|The quality you are purchasing. Accepts an empty Quality component with an Id. `{"Id":number}`|
+|PurchaseQuality|The quality you are paying with. Accepts an empty PurchaseQuality component with an Id. `{"Id":number}`|
+|Cost|The price of the Quality expressed in PurchaseQuality. Set to 0 to disable entirely.|
+|SellPrice|The sell price of the Quality expressed in PurchaseQuality. Cannot be disabled, even if set to 0.|
 
 ## Combat Constants
 
@@ -202,6 +212,12 @@ Some fields, usually descriptions, support text formatting. The following option
 ### Image Formatting
 
 Image filenames should be the base name of the image, excluding the extension (.png) and context-specific suffixes like 'gaz' or 'small', which are automatically added by the game. For example, if your images are named "myimage.png", "myimagesmall.png" and "myimagegaz.png" you would specify just "myimage" as the filename in your JSON.
+
+### Setting
+
+Setting is an arbitrary* value used by several functions of the game, most importantly, shops. Docking at a port will change the current setting, and thus the current shops. Shops can also be made to appear and disappear by events changing the setting. Events can set the current setting arbitrarily using SwitchToSetting. Events can also be set to appear in certain settings (untested).
+
+<sub>* *An arbitrary value refers to a value that, while set and used by the game, is not directly linked to any specific purpose. Docking at a port will change your setting value, but changing your setting value will not move you to a different port.*<sub>
 
 ### Advanced Expression
 
