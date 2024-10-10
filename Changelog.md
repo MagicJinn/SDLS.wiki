@@ -8,7 +8,8 @@
 - Documentation! Added a [!!!beginners guide](beginnersguide), [!!!general tutorials](tutorials) and a [reference page](reference).
 - Added cleanup config option, which will delete the files SDLS created when the game is closed (enabled by default).
 - Debug timers, which will log the time it takes to run various functions, like compiling the JSON files (disabled by default).
-- Added support for constants (combatconstants.json, navigationconstants.json).
+- Added official support for constants (combatconstants.json, navigationconstants.json).
+- Added official support for exchanges.
 - Fixed SwitchToSetting.json not having default values.
 - Fixed accidental disabling of Zubmariner DLC.
 
