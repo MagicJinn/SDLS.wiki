@@ -1,4 +1,4 @@
-This document provides a comprehensive reference for all components involved in modding Sunless Sea. It is specifically designed for use with SDLS and is not compatible with the vanilla version of Sunless Sea. This reference is heavily based on [the excellent reference document](https://docs.google.com/document/d/1mMTFE5HQ6c73m3H_VVRuq7ERKYx7t2imzDdDf2zyxoA) created by Exotico.
+This document aims to provide a comprehensive reference for all components involved in modding Sunless Sea. It is specifically designed for use with SDLS and is not compatible with the vanilla version of Sunless Sea. This reference is heavily based on [the excellent reference document](https://docs.google.com/document/d/1mMTFE5HQ6c73m3H_VVRuq7ERKYx7t2imzDdDf2zyxoA) created by Exotico.
 
 Components will be referred to by their internal names, regardless of singular or plural forms. For example, qualities.json contains qualities components. Some components may directly reference another component, such as DefaultEvent, which is a direct reference to the events component, but they will be referred to by their base name instead of what they reference. The capitalization of components will always align with their internal names, except when derived from filenames, which may have context-based capitalization. For example, events.json > Events, UseEvent > UseEvent.
 
@@ -139,7 +139,7 @@ QualitiesAffected represent all the qualities that will be altered as a result o
 |SetToExactlyAdvanced|Sets the level of the quality to the result of an expression. Overrides all other level change fields if non-null. See <a href="#advanced-expression">Advanced Expression</a>.|
 |OnlyIfAtLeast|Only execute the effect if the quality’s level is at or above this number.|
 |OnlyIfNoMoreThan|Only execute this effect if the quality’s level is at or below this number.|
-|ForceEquip|Automatically equips the quality if it is a (Nature -) Thing and has a valid EquipToSlot entry.|
+|ForceEquip|Automatically equips the quality if it is a (Nature -) Thing and has a valid EquipToSlot component.|
 
 ## Exchanges
 
