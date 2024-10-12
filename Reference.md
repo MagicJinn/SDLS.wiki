@@ -19,10 +19,10 @@ Any component that references events *does not* require an Id, except for LinkTo
 
 |Field|Description|
 |-|-|
-|Id|The unique Id of the event. See <a href="#id-availability">Id availability</a> for availability.|
+|Id|The unique Id of the event. See [Id availability](#id-availability) for availability.|
 |Name|The name of the event.|
-|Description|The text body/description of this event. See <a href="#text-formatting">text formatting</a> for formatting options.|
-|Image|The filename of the image associated with this event. See <a href="#image-formatting">image formatting</a>.|
+|Description|The text body/description of this event. See [text formatting](#text-formatting) for formatting options.|
+|Image|The filename of the image associated with this event. See [image formatting](#image-formatting).|
 |Urgency|How urgent the event is and whether you can avoid it. Set to "Must" to autofire and remove the "Perhaps Not" button.|
 |QualitiesAffected|An array of QualitiesAffected components which determines which qualities this event affects and how. Cannot be set on a non-autofire root event.|
 |QualitiesRequired|An array of QualitiesRequired components which determines which qualities this event requires.|
@@ -54,10 +54,10 @@ Fields in other components that use/reference the quality component:
 
 |Field|Description|
 |-|-|
-|Id|The unique Id of the quality. See <a href="#id-availability">Id availability</a> for availability.|
+|Id|The unique Id of the quality. See [Id availability](#id-availability) for availability.|
 |Name|The name of the quality. Some names are used as Identifiers, so changing them may cause issues. Examples include: `Luck`, `Memoirs: Your Past`, `Addressed As`, `A stranger`, `Memoirs: Quality of Lodgings`, `Hull`, `Terror`, `Almost Safe`. Possibly more.|
-|Description|The text displayed when hovering over the quality in the Gazetteer. See <a href="#text-formatting">text formatting</a> for formatting options.|
-|Image|Name of the image file in the images folder. See <a href="#image-formatting">image formatting</a>.|
+|Description|The text displayed when hovering over the quality in the Gazetteer. See [text formatting](#text-formatting) for formatting options.|
+|Image|Name of the image file in the images folder. See [image formatting](#image-formatting).|
 |Notes|Unused, but can be used for personal notes.|
 |Tag|Used to tag DLC for display on account management screen. Useful for organizing your mod.|
 |Enhancements|Array of qualities whose values this quality alters when equipped. Requires an empty AssociatedQuality with an Id, and a Level. Enhancements do nothing when the quality is not equipped.|
@@ -66,7 +66,7 @@ Fields in other components that use/reference the quality component:
 |AssignToSlot|Slot to which quality can be assigned/equipped. Accepts an empty AssignToSlot component with the Id of the slot. `{"Id": number}`|
 |Persistent|Whether the quality persists between captains.|
 |UseEvent|Event triggered by interacting with this quality. Requires an empty UseEvent component with an Id. `{"Id":number}`|
-|DifficultyTestType|Determines success chance calculation method. Accepts "Broad" and "Narrow". See <a href="#qualitiesrequired">QualitiesRequired</a>.|
+|DifficultyTestType|Determines success chance calculation method. Accepts "Broad" and "Narrow". See [QualitiesRequired](#qualitiesrequired).|
 |DifficultyScaler|Used in success chance calculations.|
 |AllowedOn|Determines what kind of possessor can hold this quality. "User" is for special things like DLC related qualities. The default is "Character" for most qualities.|
 |Nature|The general class of a quality. "Thing", "Status" or "Unspecified".|
@@ -99,7 +99,7 @@ ChildBranches represent the choices available within the story tree of an event.
 |Field|Description|
 |-|-|
 |Name|The name of the branch.|
-|Description|The description of the branch.See <a href="#text-formatting">text formatting</a> for formatting options.|
+|Description|The description of the branch.See [text formatting](#text-formatting) for formatting options.|
 |DefaultEvent|The event that fires if you lose the branch's challenge, or none is provided. Accepts a DefaultEvent component.|
 |RareDefaultEvent|An alternate event that fires based on RareDefaultEventChance. Accepts a RareDefaultEvent component.|
 |RareDefaultEventChance|The chance RareDefaultEvent fires, between 1 and 100 (inclusive).|
@@ -119,12 +119,12 @@ QualitiesRequired represents all the qualities the player must posess to interac
 |-|-|
 |AssociatedQualityId|The Id of the associated quality.|
 |DifficultyLevel|Used in the formula for determining the chance of success based on the AssociatedQuality's DifficultyTestType and DifficultyScaler. The chance of success is calculated as follows:<br>- Narrow: `50 + DifficultyScaler(QualityLevel - DifficultyLevel)`% or 10%, whichever is higher.<br>- Broad: `(QualityLevel * DifficultyScaler) / DifficultyLevel`% chance of success.|
-|DifficultyLevelAdvanced|Determines the chance of success based on the number returned by evaluating an expression. See <a href="#advanced-expression">Advanced Expression</a>.|
+|DifficultyLevelAdvanced|Determines the chance of success based on the number returned by evaluating an expression. See [Advanced Expression](#advanced-expression).|
 |VisibleWhenRequirementFailed|Whether or not to display the branch if the quality requirement is not met.|
 |MinLevel|The minimum level of the quality required (inclusive).|
 |MaxLevel|The maximum level of the quality required (inclusive).|
-|MinAdvanced|Advanced expression for minimum level. See <a href="#advanced-expression">Advanced Expression</a>.|
-|MaxAdvanced|Advanced expression for maximum level. See <a href="#advanced-expression">Advanced Expression</a>.|
+|MinAdvanced|Advanced expression for minimum level. See [Advanced Expression](#advanced-expression).|
+|MaxAdvanced|Advanced expression for maximum level. See [Advanced Expression](#advanced-expression).|
 
 ## QualitiesAffected
 
@@ -134,9 +134,9 @@ QualitiesAffected represent all the qualities that will be altered as a result o
 |-|-|
 |AssociatedQualityId|The Id of the associated quality.|
 |Level|The level by which to change the quality.|
-|ChangeByAdvanced|Changes the level of the quality by the result of an expression. Overrides Level if non-null. See <a href="#advanced-expression">Advanced Expression</a>.|
+|ChangeByAdvanced|Changes the level of the quality by the result of an expression. Overrides Level if non-null. See [Advanced Expression](#advanced-expression).|
 |SetToExactly|Sets the level of the quality to this value. Overrides ChangeByAdvanced and Level if non-null.|
-|SetToExactlyAdvanced|Sets the level of the quality to the result of an expression. Overrides all other level change fields if non-null. See <a href="#advanced-expression">Advanced Expression</a>.|
+|SetToExactlyAdvanced|Sets the level of the quality to the result of an expression. Overrides all other level change fields if non-null. See [Advanced Expression](#advanced-expression).|
 |OnlyIfAtLeast|Only execute the effect if the quality’s level is at or above this number.|
 |OnlyIfNoMoreThan|Only execute this effect if the quality’s level is at or below this number.|
 |ForceEquip|Automatically equips the quality if it is a (Nature -) Thing and has a valid EquipToSlot component.|
@@ -148,9 +148,9 @@ Exchanges represents all shops (and surprisingly, the shipyard) in a port. Shops
 |Field|Description|
 |-|-|
 |Name|The name displayed at the top of the shops tab.|
-|Description|The text body/description displayed below the shops tab name. See <a href="#text-formatting">text formatting</a> for formatting options.|
+|Description|The text body/description displayed below the shops tab name. See [text formatting](#text-formatting) for formatting options.|
 |Shops|Every single individual shop that is available at the current port. Accepts an array of Shops components.|
-|SettingIds|An array of settings the exchanges will appear in. See <a href="#setting">Setting</a>. <sup>Example: [MARKET OF HUNGERS](https://sunlesssea.fandom.com/wiki/Iron_Republic#Shops)</sup>|
+|SettingIds|An array of settings the exchanges will appear in. See [Setting](#setting). <sup>Example: [MARKET OF HUNGERS](https://sunlesssea.fandom.com/wiki/Iron_Republic#Shops)</sup>|
 
 **Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the exchanges at any particular port.**
 
@@ -161,8 +161,8 @@ Shops represent the individual shops in exchanges. Shops trade any arbitrary qua
 |Field|Description|
 |-|-|
 |Name|The name of the shop.|
-|Image|The image of the shop. See <a href="#image-formatting">image formatting</a>.|
-|Description|The text body/description displayed below the shops name. See <a href="#text-formatting">text formatting</a> for formatting options.|
+|Image|The image of the shop. See [image formatting](#image-formatting).|
+|Description|The text body/description displayed below the shops name. See [text formatting](#text-formatting) for formatting options.|
 |Ordering|Where in the list of all shops this one should go. Lower numbers are displayed first.|
 |Availabilities|Every single quality sold in the shop. Accepts an array of Availabilities components.|
 
