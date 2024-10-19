@@ -1,5 +1,5 @@
 Welcome, delicious friends! This page is designed to be a comprehensive guide for those new to modding Sunless Sea, particularly using SDLS. It covers all aspects of modding currently supported by SDLS, and provides detailed instructions on getting started, editing existing content, creating new stories, and more!
-This guide is intended to be read in a linear manner, without very chapters. For more segmented tutorials, refer to [General Tutorials](General-Tutorials), and for detailed information about each component, see the [Reference](../Reference).
+This guide is intended to be read in a linear manner, without very distinct chapters. For more segmented tutorials, refer to [General Tutorials](General-Tutorials), and for detailed information about each component, see the [Reference](../Reference).
 
 A basic understanding of coding concepts, particularly how JSON and JavaScript organize and store values, is recommended. While Sunless Sea is written in C#, many of the concepts still apply. A short introduction to JSON can be found here: [What is JSON?](https://attacomsian.com/blog/what-is-json)
 
