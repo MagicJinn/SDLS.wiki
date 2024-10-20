@@ -49,7 +49,7 @@ With these future updates in mind, I urge mod creators to adopt SDLS and provide
 
 #### Current features
 
-- Mod creation simplified: SDLS allows mod authors to create mods without having to include unused fields, reducing the mod size (and thus complexity) by about 60%. This includes:
+- Mod creation simplified: SDLS allows mod authors to create mods without having to include unused fields, reducing the mod size (and thus complexity) by about 65%. This includes:
   - Top-level objects: Some fields are completely unused, while others are not always necessary but crash your game if left blank.
   - Nested objects: The game requires certain fields to be present, but does not use their values.
 - .sdls to .json conversion: SDLS automatically converts .sdls files to .json files when you launch the game, so you can still distribute the .json files for anyone who doesn't have SDLS installed.
