@@ -60,7 +60,7 @@ Fields in other components that use/reference the quality component:
 |Image|Name of the image file in the images folder. See [image formatting](#image-formatting).|
 |Notes|Unused, but can be used for personal notes.|
 |Tag|Used to tag DLC for display on account management screen. Useful for organizing your mod.|
-|Enhancements|Array of qualities whose values this quality alters when equipped. Requires an empty AssociatedQuality with an Id, and a Level. Enhancements do nothing when the quality is not equipped.|
+|Enhancements|A list of qualities whose values this quality alters when equipped. Requires an array of Enhancements. Enhancements do nothing when the quality is not equipped.|
 |AvailableAt|Adds a tooltip to the quality viewable on hover. Unsupported for the goods category (?). Example: Unrecruited officers.|
 |Ordering|Determines position in lists. Lower numbers are displayed first.|
 |AssignToSlot|Slot to which quality can be assigned/equipped. Accepts an empty AssignToSlot component with the Id of the slot. `{"Id": number}`|
@@ -81,16 +81,16 @@ Fields in other components that use/reference the quality component:
 |LimitedToArea|Area where quality can be equipped/unequipped. (Unused in the basegame, possibly non-functional?)|
 |IsSlot|Determines if quality is a slot for other qualities (You most likely won't use this).|
 
-<details>
-<summary>Example quality using (most of) these fields.</summary>
+## Enhancements
 
-![Example quality using (most of) these fields](images/ExampleQualityJSON.png)
-<details>
-<summary>The quality ingame.</summary>
+Enhancements represent a list of qualities the currently equipped quality (an officer, ship equipment, etc) will influence, and by how much. A qualities' Enhancements have **no effect** when it is unequipped.
 
-![The quality ingame](images/ExampleQualityResult.png)
-</details>
-</details>
+<sub>Tip: You can give an unequippable quality enhancements for flavour ;). For example, that's how the [Snow Child](https://sunlesssea.fandom.com/wiki/The_Snow_Child) got his heart.</sub>
+
+|Field|Description|
+|-|-|
+|Level|The level by how much this quality is affected.|
+|AssociatedQuality|The quality affected. Accepts an empty AssociatedQuality component with an Id. `{"Id": number}`|
 
 ## ChildBranches
 
