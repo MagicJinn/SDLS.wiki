@@ -31,4 +31,29 @@ Lets start with an example. You've made a mod that adds a new item, a Jar of Ins
 5. In your file, create an array, and paste the event inside: `[`**your event**`]`.
 6. Add the new ChildBranch component to ChildBranches.
 
-If done correctly, your version of the event has overwritten the old event. For qualities, shops, etc, the process should be extremely similar.
+If done correctly, your version of the event has overwritten the old event. Be aware that the new copied event should contain **all** original ChildBranches, not just yours! For qualities, shops, etc, the process should be extremely similar.
+
+We are now ready to create our first mod. For this, you will nagivate to `C:\Users\USERNAME\AppData\LocalLow\Failbetter Games\Sunless Sea`, which can also be written as `%localappdata%low\Failbetter Games\Sunless Sea`, which we will refer to as the PersistentDataPath. Inside this folder, you will find several subfolders. The folders named **constants**, **encyclopedia**, **entities**, **geography**, and **images** are of particular interest to modders; however, they contain the base game's content files and should not be modified directly. Instead, we will go into the folder called addon and create a folder here, with the name of your mod. Inside this folder, we can structure our mod. The game will attempt to load the folders mentioned earlier from this location, as well as the main folder, with the notable exception of **images**, which are only loaded from the base folder. What follows is a list of all JSON files the game tries to load on startup:
+
+- entities/qualities
+- entities/areas
+- entities/events
+- entities/exchanges
+- entities/personas
+- geography/TileRules
+- geography/Tiles
+- geography/TileSets
+- encyclopaedia/CombatAttacks
+- encyclopaedia/CombatItems
+- encyclopaedia/SpawnedEntities
+- encyclopaedia/Associations
+- encyclopaedia/Tutorials
+- encyclopaedia/Flavours
+- constants/combatconstants
+- constants/navigationconstants
+
+## Creating a quality
+
+To create a quality, we will need to know where qualities live. Detailed information on where certain components live can be found in the [Reference](../Reference.md). Qualities live in qualities.json, in the entities folder. We must therefor create a folder called entities in our mod folder, and a file named qualities.json. Make sure to [enable file extensions](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/How-to-enable-hidden-file-extensions-in-Windows.html) in windows. You can create a JSON file by right-clicking in the entities folder, selecting New > Text Document, naming it qualities.json, and confirming the name in the prompt.
+
+To get started, open the file in your preferred text editor and create an array `[]`. All components must be inside an array (with the exception of constants), even if your mod only has a single component in the file. Inside this array, create a component `[{}]`. You can now start to give your quality attributes, like a name and other important characteristics.
