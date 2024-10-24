@@ -83,8 +83,7 @@ Fields in other components that use/reference the quality component:
 
 ## Enhancements
 
-Enhancements represent a list of qualities the currently equipped quality (an officer, ship equipment, etc) will influence, and by how much. A qualities' Enhancements have **no effect** when it is unequipped.
-
+Enhancements represent a list of qualities the currently equipped quality (an officer, ship equipment, etc) will influence, and by how much. A qualities' Enhancements have **no effect** when it is unequipped. Enhancements live inside qualities in entities/qualities.json.
 <sub>Tip: You can give an unequippable quality enhancements for flavour ;). For example, that's how the [Snow Child](https://sunlesssea.fandom.com/wiki/The_Snow_Child) got his heart.</sub>
 
 |Field|Description|
