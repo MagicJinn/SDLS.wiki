@@ -54,6 +54,29 @@ We are now ready to create our first mod. For this, you will nagivate to `C:\Use
 
 ## Creating a quality
 
-To create a quality, we will need to know where qualities live. Detailed information on where certain components live can be found in the [Reference](../Reference.md). Qualities live in qualities.json, in the entities folder. We must therefor create a folder called entities in our mod folder, and a file named qualities.json. Make sure to [enable file extensions](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/How-to-enable-hidden-file-extensions-in-Windows.html) in windows. You can create a JSON file by right-clicking in the entities folder, selecting New > Text Document, naming it qualities.json, and confirming the name in the prompt.
+To create a quality, we will need to know where qualities live. Detailed information on where certain components live can be found in the [Reference](../Reference.md). Qualities live in qualities.json, in the entities folder. We must therefor create a folder called entities in our mod folder, and a file named qualities.json, but because we are using SDLS, we name the file qualitiesSDLS.json. Make sure to [enable file extensions](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/How-to-enable-hidden-file-extensions-in-Windows.html) in windows. You can create a JSON file by right-clicking in the entities folder, selecting New > Text Document, naming it qualities.json, and confirming the name in the popup.
 
-To get started, open the file in your preferred text editor and create an array `[]`. All components must be inside an array (with the exception of constants), even if your mod only has a single component in the file. Inside this array, create a component `[{}]`. You can now start to give your quality attributes, like a name and other important characteristics.
+To get started, open the file in your preferred text editor and create an array `[]`. All components must be inside an array (with the exception of constants), even if your mod only has a single component in the file. Inside this array, create a component `[{}]`. You can now start to give your quality properties, like a name and other important characteristics. For demonstration purposes, we'll be making a kitchen-sink sort of quality. Please keep in mind that regular qualities in the game are almost always much simpler than this.
+
+Every quality needs a few important properties. Let's give it a name `"Name": "Jar Of Insanity"`, Nature `"Nature": "Thing"`, Category `"Category": "Curiosity"` and Id `"Id": 5005021`. These properties are the most important because they dictate how the quality will fundamentally be used and displayed. The Id is the most important field of any quality, because it is how other components refer to it. I recommend you keep track of the names and Ids of your qualities and events in a different document. This will make it much easier to reference them later. When choosing an Id, take into account [Id Availability](../Reference.md#id-availability), and also to make it as unique as possible, to avoid the admittedly rare but cumbersome problem of duplicate Ids in multiple mods. I use the following scheme for Ids:
+
+- **5005**: Personal signature that I use in all my mods
+- **02**: Number of the mod. Legacy Yacht is 00, Sacks As A Mascot is 01, etc.
+- **1**: Arbitrary number for this quality
+
+Which results in an Id of 5005021.
+
+We now have our quality, but it's a bit bland and minimal. We can give it a little more flavour by adding more properties. We will add a description `"Description": "A jar of murky yellow liquid, almost indistinguisable from honey."` and an image `"Image": "honey"`. Both of these properties are self-explanatory and more info about them can be found in the reference.
+
+```js
+[{
+    "Name": "Jar Of Insanity",
+    "Description": "A jar of murky yellow liquid, almost indistinguisable from honey.",
+    "Image": "honey",
+    "Nature": "Thing",
+    "Category": "Curiosity",
+    "Id": 5005021
+}]
+```
+
+Now lets add some functionality to our quality. In most cases, the functionality of a quality is determined by the events that use it. For example, [Admiralty's Favour](https://sunlesssea.fandom.com/wiki/Favours:_Admiralty%27s_Favour) doesn't do anything on its own, but it gets you access to new events and resources. There are a few ways a quality can have inherent functionality, and we'll cover these first before moving on to making events. The first way is by making the quality equippable. This is done by giving it an AssignToSlot property. There is a hardcoded list of slots qualities can be equipped to: ship equipment and officer roles. We'll now make the quality equippable to the Aft slot by setting AssignToSlot to its associated Id `"AssignToSlot: {"Id": 102965}`.
