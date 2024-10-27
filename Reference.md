@@ -68,7 +68,6 @@ Fields in other components that use/reference the quality component:
 |UseEvent|Event triggered by interacting with this quality. Requires an empty UseEvent component with an Id. `{"Id":number}`|
 |DifficultyTestType|Determines success chance calculation method. Accepts "Broad" and "Narrow". See [QualitiesRequired](#qualitiesrequired).|
 |DifficultyScaler|Used in success chance calculations.|
-|AllowedOn|Determines what kind of possessor can hold this quality. "User" is for special things like DLC related qualities. The default is "Character" for most qualities.|
 |Nature|The general class of a quality. "Thing", "Status" or "Unspecified".|
 |Category - Status|More specific classification of quality type when Nature is "Status". Possible values:<br> - Unspecified<br> - Circumstance <sup>Example: [Romance: an Affair with...](https://sunlesssea.fandom.com/wiki/Romance:_an_Affair_with...)</sup><br> - Story<br> - Progress <sup>Example: [Progress Of A Nation](https://sunlesssea.fandom.com/wiki/Progress_Of_A_Nation)</sup><br> - Quest <sup>Only used by [Searching for a Hero](https://sunlesssea.fandom.com/wiki/Scrimshander:_Ivory_Archives:_Searching_for_a_Hero)</sup><br> - Accomplishment <sup>Example: [Scion](https://sunlesssea.fandom.com/wiki/Scion)</sup><br> - BasicAbility <sup>Example: [Crew](https://sunlesssea.fandom.com/wiki/Crew)</sup><br> - SpecificAbility <sup>Only used by [Luck](https://sunlesssea.fandom.com/wiki/Luck)</sup><br> - MinorLateral <sup>Only used by [Addressed As](https://sunlesssea.fandom.com/wiki/Addressed_As)</sup><br> These will determine certain attributes of the quality, such as where it is displayed.|
 |Category - Thing|More specific classification of quality type when Nature is "Thing". Possible values:<br> - Companion<br> - Goods<br> - Ship<br> - Curiosity<br> These will determine certain attributes of the quality, such as whether it takes up hold space.|
@@ -79,6 +78,7 @@ Fields in other components that use/reference the quality component:
 |PyramidNumberIncreaseLimit|Linked to UsePyramidNumbers. Level cap past which quality must increase by the level cap per level gained.|
 |Cap|Maximum possible level for a quality. Not supported for Goods category. Examples include Stats and Terror.|
 |LimitedToArea|Area where quality can be equipped/unequipped. (Unused in the basegame, possibly non-functional?)|
+|AllowedOn|Determines what kind of possessor can hold this quality. "User" is for special things like DLC related qualities (You most likely won't use this).|
 |IsSlot|Determines if quality is a slot for other qualities (You most likely won't use this).|
 
 ## Enhancements
