@@ -63,7 +63,6 @@ Fields in other components that use/reference the quality component:
 |Enhancements|A list of qualities whose values this quality alters when equipped. Requires an array of Enhancements. Enhancements do nothing when the quality is not equipped.|
 |AvailableAt|Adds a tooltip to the quality viewable on hover. Unsupported for the goods category (?). Example: Unrecruited officers.|
 |Ordering|Determines position in lists. Lower numbers are displayed first.|
-|AssignToSlot|Slot to which quality can be assigned/equipped. Accepts an empty AssignToSlot component with the Id of the slot. `{"Id": number}`|
 |Persistent|Whether the quality persists between captains.|
 |UseEvent|Event triggered by interacting with this quality. Requires an empty UseEvent component with an Id. `{"Id":number}`|
 |DifficultyTestType|Determines success chance calculation method. Accepts "Broad" and "Narrow". See [QualitiesRequired](#qualitiesrequired).|
@@ -74,6 +73,8 @@ Fields in other components that use/reference the quality component:
 |LevelDescriptionText|Unique descriptions for different quality levels. Format: `"level\|description~level\|description"`. Example: [Something Awaits You](https://sunlesssea.fandom.com/wiki/Something_Awaits_You).|
 |ChangeDescriptionText|Text displayed in the Gazetteer when quality changes. Format: `"level\|description~level\|description"`. Example: [Something Awaits You](https://sunlesssea.fandom.com/wiki/Something_Awaits_You).|
 |LevelImageText|Changes the image based on level. Format: `"level\|image~level\|image"`. Example: [Memoirs: Your Own Sweet Skin](https://sunlesssea.fandom.com/wiki/Memoirs:_Your_Own_Sweet_Skin).|
+|AssignToSlot|Slot to which quality can be assigned/equipped. Accepts an empty AssignToSlot component with the Id of the slot. `{"Id": number}`. Qualities can be equipped to the following slots:<br> - **Deck** 102966<br> - **Forward** 102968<br> - **Auxilary** 102967<br> - **Bridge** 102964<br> - **Aft** 102965<br> - **Engines** 102904<br> - **First Officer** 102769<br> - **Chief Engineer** 102770<br> - **Cook** 102771<br> - **Surgeon** 102772<br> - **Mascot** 102774<br> - **Gunnery Officer** 102775<br> - **Current Ship** 102889<br>|
+
 |UsePyramidNumbers|Attaches levelling system to qualities. Not supported for the Goods category. Example: [Favours: Antiquarian](https://sunlesssea.fandom.com/wiki/Favours:_Antiquarian).|
 |PyramidNumberIncreaseLimit|Linked to UsePyramidNumbers. Level cap past which quality must increase by the level cap per level gained.|
 |Cap|Maximum possible level for a quality. Not supported for Goods category. Examples include Stats and Terror.|
