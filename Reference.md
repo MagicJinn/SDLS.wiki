@@ -74,7 +74,6 @@ Fields in other components that use/reference the quality component:
 |ChangeDescriptionText|Text displayed in the Gazetteer when quality changes. Format: `"level\|description~level\|description"`. Example: [Something Awaits You](https://sunlesssea.fandom.com/wiki/Something_Awaits_You).|
 |LevelImageText|Changes the image based on level. Format: `"level\|image~level\|image"`. Example: [Memoirs: Your Own Sweet Skin](https://sunlesssea.fandom.com/wiki/Memoirs:_Your_Own_Sweet_Skin).|
 |AssignToSlot|Slot to which quality can be assigned/equipped. Accepts an empty AssignToSlot component with the Id of the slot. `{"Id": number}`. Qualities can be equipped to the following slots:<br> - **Deck** 102966<br> - **Forward** 102968<br> - **Auxilary** 102967<br> - **Bridge** 102964<br> - **Aft** 102965<br> - **Engines** 102904<br> - **First Officer** 102769<br> - **Chief Engineer** 102770<br> - **Cook** 102771<br> - **Surgeon** 102772<br> - **Mascot** 102774<br> - **Gunnery Officer** 102775<br> - **Current Ship** 102889<br>|
-
 |UsePyramidNumbers|Attaches levelling system to qualities. Not supported for the Goods category. Example: [Favours: Antiquarian](https://sunlesssea.fandom.com/wiki/Favours:_Antiquarian).|
 |PyramidNumberIncreaseLimit|Linked to UsePyramidNumbers. Level cap past which quality must increase by the level cap per level gained.|
 |Cap|Maximum possible level for a quality. Not supported for Goods category. Examples include Stats and Terror.|
@@ -84,7 +83,7 @@ Fields in other components that use/reference the quality component:
 
 ## Enhancements
 
-Enhancements represent a list of qualities the currently equipped quality (an officer, ship equipment, etc) will influence, and by how much. A qualities' Enhancements have **no effect** when it is unequipped. Enhancements live inside qualities in entities/qualities.json.
+Enhancements represent a list of qualities the currently equipped quality (an officer, ship equipment, etc) will influence, and by how much. Enhancements can alter any quality in the game, although some qualities, like Echoes, will have unintended consequences. A qualities' Enhancements have **no effect** when it is unequipped. Enhancements live inside qualities in entities/qualities.json.
 <sub>Tip: You can give an unequippable quality enhancements for flavour ;). For example, that's how the [Snow Child](https://sunlesssea.fandom.com/wiki/The_Snow_Child) got his heart.</sub>
 
 |Field|Description|
