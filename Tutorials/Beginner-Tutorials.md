@@ -68,7 +68,7 @@ Which results in an Id of 5005021.
 
 We now have our quality, but it's a bit bland and minimal. We can give it a little more flavour by adding more properties. We will add a description `"Description": "A jar of murky yellow liquid, almost indistinguisable from honey."` and an image `"Image": "honey"`. Both of these properties are self-explanatory and more info about them can be found in the reference.
 
-```js
+```json
 [{
     "Name": "Jar Of Insanity",
     "Description": "A jar of murky yellow liquid, almost indistinguisable from honey.",
@@ -79,4 +79,48 @@ We now have our quality, but it's a bit bland and minimal. We can give it a litt
 }]
 ```
 
-Now lets add some functionality to our quality. In most cases, the functionality of a quality is determined by the events that use it. For example, [Admiralty's Favour](https://sunlesssea.fandom.com/wiki/Favours:_Admiralty%27s_Favour) doesn't do anything on its own, but it gets you access to new events and resources. There are a few ways a quality can have inherent functionality, and we'll cover these first before moving on to making events. The first way is by making the quality equippable. This is done by giving it an AssignToSlot property. There is a hardcoded list of slots qualities can be equipped to: ship equipment and officer roles. We'll now make the quality equippable to the Aft slot by setting AssignToSlot to its associated Id `"AssignToSlot: {"Id": 102965}`.
+Now lets add some functionality to our quality. In most cases, the functionality of a quality is determined by the events that use it. For example, [Admiralty's Favour](https://sunlesssea.fandom.com/wiki/Favours:_Admiralty%27s_Favour) doesn't do anything on its own, but it gets you access to new events and resources. There are a few ways a quality can have inherent functionality, and we'll cover these first before moving on to making events. The first way is by making the quality equippable. This is done by giving it an AssignToSlot property. There is a hardcoded list of slots qualities can be equipped to: ship equipment and officer roles. We'll now make the quality equippable to the Aft slot by setting AssignToSlot to its associated Id `"AssignToSlot": {"Id": 102965}`. Even though our quality is equippable, it still does not do anything. To make it useful, we can give it enhancements. A simple enhancement will look something like in The [Monstrous Almanac](https://sunlesssea.fandom.com/wiki/Monstrous_Almanac), which simply increases a quality, pages, by 7. An example of a more complex enhancement is The [Avid Supressor](https://sunlesssea.fandom.com/wiki/Caminus_Yards_Avid_Suppressor). It gives you an arbitrary quality, which is then used in an event. More on this later. To give a quality an enhancement, it will need an Id and a level, which can be positive or negative.
+
+```json
+"Enhancements": [{
+        "AssociatedQuality": {
+            "Id": 102898
+        },
+        "Level": -3
+    }]
+```
+
+Inkeeping with the theme of the quality, equipping it will reduce your pages (although there is an argument to be made it should increase Terror instead, which is possible, but comes with unintended consequences, because it is a capped quality).
+
+Giving a quality an enhancement is only one of two ways to give it inherit functionality. The second is UseEvent. If a quality has a UseEvent field, right-clicking it will allow you to trigger the event specified. Examples include Officers, some combat items, and [Strategic Information](https://sunlesssea.fandom.com/wiki/Strategic_Information). Giving a quality a UseEvent looks like this:
+
+```json
+"UseEvent": {
+    "Id": 141886
+},
+```
+
+For testing purposes, we set the Jar Of Insanity to open the Alarming Scholar event. After our changes, our quality should look like this:
+
+```json
+[{
+    "Name": "Jar Of Insanity",
+    "Description": "A jar of murky yellow liquid, almost indistinguisable from honey.",
+    "Image": "honey",
+    "Nature": "Thing",
+    "Category": "Curiosity",
+    "Enhancements": [{
+        "AssociatedQuality": {
+            "Id": 102898
+        },
+        "Level": -3
+    }],
+    "AssignToSlot": {
+        "Id": 102965
+    },
+    "UseEvent": {
+        "Id": 141886
+    },
+    "Id": 5005021
+}]
+```
