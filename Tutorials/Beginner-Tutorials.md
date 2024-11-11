@@ -133,3 +133,7 @@ For testing purposes, we set the Jar Of Insanity to open the Alarming Scholar ev
 Now if we test ingame, left clicking the quality will show a new "Use" option, which will activate the event we specified. If you plan to make it consumable, you can create an event that consumes the quality. To make an item act like a consumable in combat, you can reference it in CombatItems.json, but you will be limited to the `ExoticEffect`s the game provides, and CombatItems are beyond the scope of this tutorial.
 
 This concludes the basics of creating qualities. The rest can be inferred by using common reasoning (for example, journal entries cannot have Enhancements, etc) and looking at the [Reference](../Reference). There are many small adjustments you can make to refine the look, feel, and functionality of your qualities, so be sure to explore what each property offers.
+
+## Creating an event
+
+Now it is time to learn how to create an event. Events live in events.json, in the entities folder, so we will create a file called eventsSDLS.json next to our qualities file. We again start our file with `[]`, and create an event component within `[{}]`. Just like qualities, there are a couple of properties (almost) all events should have. Lets give our event a name  `"Name": TODO`, description `"Description": TODO`, and an Id `"Id": 5005022`.
