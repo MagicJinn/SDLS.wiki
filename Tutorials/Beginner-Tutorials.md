@@ -3,7 +3,12 @@ This guide is intended to be read in a linear manner, without very distinct chap
 
 A basic understanding of coding concepts, particularly how JSON and JavaScript organize and store values, is recommended. While Sunless Sea is written in C#, many of the concepts still apply. A short introduction to JSON can be found here: [What is JSON?](https://attacomsian.com/blog/what-is-json)
 
-This guide can only take you so far. If you're stuck or want to see how things work in practice, take a look at the JSON files in `%localappdata%low/Failbetter Games/Sunless Sea`. Checking out how the basegame's JSON files work is a great way to learn by example. To find examples more suited to SDLS, you can download any mod that has a SDLS version.
+A few terms you should know:
+
+- **Component**: A type of JSON object used by the game, for example events and qualities, but also nested objects like Enhancements are components. Represented by `{}`.
+- **Property**: A field or entry in a JSON component/object. Formatted as `"property key": value`.
+
+This guide can only take you so far on your modding journey. If you're stuck or want to see how things work in practice, take a look at the JSON files in `%localappdata%low/Failbetter Games/Sunless Sea`. Checking out how the basegame's JSON files work is a great way to learn by example. To find examples more suited to SDLS, you can download any mod that has a SDLS version.
 
 ## Initial setup and tools, and editing existing content
 
@@ -58,7 +63,7 @@ To create a quality, we will need to know where qualities live. Detailed informa
 
 To get started, open the file in your preferred text editor and create an array `[]`. All components must be inside an array (with the exception of constants), even if your mod only has a single component in the file. Inside this array, create a component `[{}]`. You can now start to give your quality properties, like a name and other important characteristics. For demonstration purposes, we'll be making a kitchen-sink sort of quality. Please keep in mind that regular qualities in the game are almost always much simpler than this.
 
-Every quality needs a few important properties. Let's give it a name `"Name": "Jar Of Insanity"`, Nature `"Nature": "Thing"`, Category `"Category": "Curiosity"` and Id `"Id": 5005021`. These properties are the most important because they dictate how the quality will fundamentally be used and displayed. The Id is the most important field of any quality, because it is how other components refer to it. I recommend you keep track of the names and Ids of your qualities and events in a different document. This will make it much easier to reference them later. When choosing an Id, take into account [Id Availability](../Reference.md#id-availability), and also to make it as unique as possible, to avoid the admittedly rare but cumbersome problem of duplicate Ids in multiple mods. I use the following scheme for Ids:
+Every quality needs a few important properties. Let's give it a name `"Name": "Jar Of Insanity"`, Nature `"Nature": "Thing"`, Category `"Category": "Curiosity"` and Id `"Id": 5005021`. These properties are the most important because they dictate how the quality will fundamentally be used and displayed. The Id is the most important property of any quality, because it is how other components refer to it. I recommend you keep track of the names and Ids of your qualities and events in a different document. This will make it much easier to reference them later. When choosing an Id, take into account [Id Availability](../Reference.md#id-availability), and also to make it as unique as possible, to avoid the admittedly rare but cumbersome problem of duplicate Ids in multiple mods. I use the following scheme for Ids:
 
 - **5005**: Personal signature that I use in all my mods
 - **02**: Number of the mod. Legacy Yacht is 00, Sacks As A Mascot is 01, etc.
@@ -92,7 +97,7 @@ Now lets add some functionality to our quality. In most cases, the functionality
 
 Inkeeping with the theme of the quality, equipping it will reduce your pages (although there is an argument to be made it should increase Terror instead, which is possible, but comes with unintended consequences, because it is a capped quality).
 
-Giving a quality an enhancement is only one of two ways to give it inherit functionality. The second is UseEvent. If a quality has a UseEvent field, right-clicking it will allow you to trigger the event specified. Examples include Officers, some combat items, and [Strategic Information](https://sunlesssea.fandom.com/wiki/Strategic_Information). Giving a quality a UseEvent looks like this:
+Giving a quality an enhancement is only one of two ways to give it inherit functionality. The second is UseEvent. If a quality has a UseEvent property, right-clicking it will allow you to trigger the event specified. Examples include Officers, some combat items, and [Strategic Information](https://sunlesssea.fandom.com/wiki/Strategic_Information). Giving a quality a UseEvent looks like this:
 
 ```json
 "UseEvent": {
@@ -124,3 +129,7 @@ For testing purposes, we set the Jar Of Insanity to open the Alarming Scholar ev
     "Id": 5005021
 }]
 ```
+
+Now if we test ingame, left clicking the quality will show a new "Use" option, which will activate the event we specified. If you plan to make it consumable, you can create an event that consumes the quality. To make an item act like a consumable in combat, you can reference it in CombatItems.json, but you will be limited to the `ExoticEffect`s the game provides, and CombatItems are beyond the scope of this tutorial.
+
+This concludes the basics of creating qualities. The rest can be inferred by using common reasoning (for example, journal entries cannot have Enhancements, etc) and looking at the [Reference](../Reference). There are many small adjustments you can make to refine the look, feel, and functionality of your qualities, so be sure to explore what each property offers.
