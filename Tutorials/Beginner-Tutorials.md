@@ -20,7 +20,7 @@ Below are a few options for text editors/IDE's. This is not an exhaustive list, 
 
 |Editor|Features & Reasons To Use|
 |-|-|
-|[Notepad++](https://notepad-plus-plus.org/downloads/)|The gold standard of general text file editing, offering very good performance and limited plugin support. A good option if you need to work on extremely big files, as actions like CTRL + H are significantly faster than in other IDE's. No built in auto-formatting, which is highly recommended.|
+|[Notepad++](https://notepad-plus-plus.org/downloads/)|The gold standard of general text file editing, offering very good performance and limited plugin support. A good option if you need to work on extremely big files, as actions like CTRL + H are significantly faster than in other IDE's. Lacks built in auto-formatting, which is a highly recommended feature.|
 |[Visual Studio Code](https://code.visualstudio.com/Download)|The cooler Visual Studio! Great UI, built-in JSON formatter, and an amazing extension ecosystem. A standout feature, [Breadcrumbs](https://code.visualstudio.com/docs/getstarted/userinterface#_breadcrumbs), helps keep things organized during JSON editing.|
 |[VSCodium](https://github.com/VSCodium/vscodium/releases)|For Microsoft haters. Raw source code for Visual Studio Code, without the Microsoft additions. All the great features of VSCode, but you might run into problems installing certain extensions.|
 |[Cursor](https://www.cursor.com/)|Visual Studio Code fork with AI integration. Good for people who want to use AI to improve their workflow.|
