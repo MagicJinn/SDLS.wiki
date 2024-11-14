@@ -178,7 +178,35 @@ Availaibilities represent individual qualities available in shops. Availabilitie
 
 ## Combat Constants
 
-Combat Constants live in constants/combatconstants.json.
+Combatconstants largely govern variables related to combat and enemies. Beastie in this context means any enemy vessel or creature.Combat Constants live in constants/combatconstants.json.
+
+|Field|Description|
+|-|-|
+|UnsuccessfulPathsLimit|Maximum failed pathfinding attempts allowed before the beastie is removed or reset.|
+|SearchDuration|The amount of seconds for which a beastie actively searches for the player ship.|
+|EvadeDuration|The amount of seconds that a beastie spends evading a threat.|
+|RammingDuration|The amount of seconds a beastie spends trying to ram the player ship.|
+|RammingMovementBonus|Speed boost applied to beasties while trying to ram the player ship.|
+|BeastieChaseRange|Distance within which a beastie will keep actively chasing the player ship.|
+|BeastieSneakLeadDistance|Distance a beastie maintains when sneaking up on the player ship during HuntingPlus behaviour.|
+|SneakingDuration|The amount of seconds that a beastie spends sneaking towards the player ship.|
+|SneakingTransitionLength|The amount of seconds to transition into sneaking mode.|
+|SneakingMovementBonus|Speed boost for beasties while in sneaking mode.|
+|IronDamageCoefficient| Value used in the following formula to calculate how much Iron affects your attack damage: `damage + IronStat * IronDamageCoefficient`|
+|MirrorsWarmupCoefficient| Value used in the following formula to calculate how much Mirrors affect your warm-up time: `BaseWarmUp - (MirrorsWarmupCoefficient / 25) * Mirrors` (approximated formula)|
+|VeilsAggroCoefficient|Value used in the following formula to calculate ohw much Veils affects the beasties' AwarenessRange: `AwarenessRange - (VeilsAggroCoefficient * Veils)`|
+|AggroRangeLightsOffModifier|Modifier for aggro range when lights are turned off (applied before Veils bonus): `AwarenessRange * AggroRangeLightsOffModifier`|
+|IlluminatedWarmupCoefficient|Multiplier affecting warm-up times of attacks when you or a beastie is illuminated.|
+|BeastieMinPercentHitChance|Minimum hit chance percentage for a beastie's attacks.|
+|CrewDamageHullThreshold|Hull damage threshold after which incoming attacks affect crew numbers.|
+|DamageVariationRange|Range of variation applied to damage values for attacks.<br>- `MinAttack = Round(damage - (damage * DamageVariationRange))`<br>- `MaxAttack = Round(damage + damage * DamageVariationRange)`|
+|MaxDistanceShuttlersWillChase|Maximum distance a neutral vessel will chase its target. Testing required.|
+|BeastieItemUseInterval|Interval in seconds for how often a beastie uses items.|
+|MinExoticSpawnRadius|Minimum radius around your ship where summoned exotic entities can spawn.|
+|MaxExoticSpawnRadius|Maximum radius around your ship where summoned exotic entities can spawn.|
+|ChanceOfFleePercentage|Should function as a percentage chance that a beastie will flee, but this was never implemented, and the beastie attacks instead.|
+|StaticBeastieAttackRange|Maximum attack range for beastie attacks while in the Dormant Static behaviour state (most likely the state enemies are in while off-screen).|
+|StaticBeastieAwakeTime|The amount of seconds it takes for a Dormant Static beastie awakes.|
 
 **Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the constants.**
 
