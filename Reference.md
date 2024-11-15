@@ -206,11 +206,15 @@ Combatconstants largely govern variables related to combat and enemies. Beastie 
 |MaxExoticSpawnRadius|Maximum radius around your ship where summoned exotic entities can spawn.|
 |ChanceOfFleePercentage|Should function as a percentage chance that a beastie will flee, but this was never implemented, and the beastie attacks instead.|
 |StaticBeastieAttackRange|Maximum attack range for beastie attacks while in the Dormant Static behaviour state (most likely the state enemies are in while off-screen).|
-|StaticBeastieAwakeTime|The amount of seconds it takes for a Dormant Static beastie awakes.|
+|StaticBeastieAwakeTime|The amount of seconds it takes for a Dormant Static beastie to awake.|
 
 **Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the constants.**
 
 TODO
+
+|Field|Description|
+|-|-|
+|||
 
 ## Navigation Constants
 
