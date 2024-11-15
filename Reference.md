@@ -194,7 +194,7 @@ Combatconstants largely govern variables related to combat and enemies. Beastie 
 |SneakingMovementBonus|Speed boost for beasties while in sneaking mode.|
 |IronDamageCoefficient| Value used in the following formula to calculate how much Iron affects your attack damage: `damage + IronStat * IronDamageCoefficient`|
 |MirrorsWarmupCoefficient| Value used in the following formula to calculate how much Mirrors affect your warm-up time: `BaseWarmUp - (MirrorsWarmupCoefficient / 25) * Mirrors` (approximated formula)|
-|VeilsAggroCoefficient|Value used in the following formula to calculate ohw much Veils affects the beasties' AwarenessRange: `AwarenessRange - (VeilsAggroCoefficient * Veils)`|
+|VeilsAggroCoefficient|Value used in the following formula to calculate how much Veils affects the beasties' AwarenessRange: `AwarenessRange - (VeilsAggroCoefficient * Veils)`|
 |AggroRangeLightsOffModifier|Modifier for aggro range when lights are turned off (applied before Veils bonus): `AwarenessRange * AggroRangeLightsOffModifier`|
 |IlluminatedWarmupCoefficient|Multiplier affecting warm-up times of attacks when you or a beastie is illuminated.|
 |BeastieMinPercentHitChance|Minimum hit chance percentage for a beastie's attacks.|
@@ -214,7 +214,23 @@ TODO
 
 |Field|Description|
 |-|-|
-|||
+|HungerUpdatePeriod|Interval in seconds for updating hunger.|
+|FuelUpdatePeriod|Interval in seconds for updating fuel consumption.|
+|SomethingAwaitsYouPeriod|Time in seconds between awarding "Something Awaits You".|
+|BaseHungerIncrease|Amount of hunger each crew member adds.|
+|BaseShipSpeed|Base speed of any ship, regardless of engine power. Used in the following formula: `BaseSpeed + (EnginePower * EnginePowerModifier - ShipWeight) * BaseSpeedLimit` (cannot be lower than 1).|
+|BaseShipSpeedLimit|Scales the impact of EnginePower and ShipWeight on speed. Higher values increase their effect, while lower values make BaseShipSpeed more influential.|
+|ShipReversePenalty|Speed reduction multiplier applied when the ship is moving in reverse.|
+|EnginePowerModifier|Multiplier applied to engine power.|
+|BaseShipAcceleration|Value used in the following formula to control the ships acceleration: `(TargetSpeed * TurboMultiplier * (ReversePenalty) - Speed) * deltaTime * (baseAcceleration / SpeedIncrementUnit) + Speed * deltaTime`.|
+|BaseShipTurningSpeed|Value used to calculate the turning speed of the ship.|
+|EngineFuelDecrementUnit|Amount of fuel consumed by the engine per engine power.|
+|LightFuelDecrementUnit|Amount of fuel consumed by the lights.|
+|SonarRadius|Detection radius of the zub's sonar.|
+|SonarPulsePeriod|Interval in seconds between sonar pulses.|
+|SonarPulseInterval|Duration of each sonar pulse in seconds.|
+|DiveTime|Time it takes in seconds for the ship to zubmerge and transform into a zub.|
+
 
 ## Navigation Constants
 
