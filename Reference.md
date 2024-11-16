@@ -178,7 +178,7 @@ Availaibilities represent individual qualities available in shops. Availabilitie
 
 ## Combat Constants
 
-Combatconstants largely govern variables related to combat and enemies. Beastie in this context means any enemy vessel or creature.Combat Constants live in constants/combatconstants.json.
+Combat Constants largely govern variables related to combat and enemies. Beastie in this context means any enemy vessel or creature. Combat Constants live in constants/combatconstants.json.
 
 |Field|Description|
 |-|-|
@@ -195,7 +195,7 @@ Combatconstants largely govern variables related to combat and enemies. Beastie 
 |IronDamageCoefficient| Value used in the following formula to calculate how much Iron affects your attack damage: `damage + IronStat * IronDamageCoefficient`|
 |MirrorsWarmupCoefficient| Value used in the following formula to calculate how much Mirrors affect your warm-up time: `BaseWarmUp - (MirrorsWarmupCoefficient / 25) * Mirrors` (approximated formula)|
 |VeilsAggroCoefficient|Value used in the following formula to calculate how much Veils affects the beasties' AwarenessRange: `AwarenessRange - (VeilsAggroCoefficient * Veils)`|
-|AggroRangeLightsOffModifier|Modifier for aggro range when lights are turned off (applied before Veils bonus): `AwarenessRange * AggroRangeLightsOffModifier`|
+|AggroRangeLightsOffModifier|Modifier for aggro range when the prow-lamp is turned off (applied before Veils bonus): `AwarenessRange * AggroRangeLightsOffModifier`|
 |IlluminatedWarmupCoefficient|Multiplier affecting warm-up times of attacks when you or a beastie is illuminated.|
 |BeastieMinPercentHitChance|Minimum hit chance percentage for a beastie's attacks.|
 |CrewDamageHullThreshold|Hull damage threshold after which incoming attacks affect crew numbers.|
@@ -210,7 +210,9 @@ Combatconstants largely govern variables related to combat and enemies. Beastie 
 
 **Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the constants.**
 
-TODO
+## Navigation Constants
+
+Navigation Constants largely govern variables related to navigation, stats and resource management. Gloom in this context is a semi-hidden stat and can be seen as a milliTerror (0.1 Terror). While some fields specify they affect Terror, they may instead influence Gloom, which indirectly increases Terror upon reaching its cap. Gleam in this context is a hidden variable that tracks the amount of light the ship is in. Navigation Constants live in constants/navigationconstants.json.
 
 |Field|Description|
 |-|-|
@@ -218,27 +220,55 @@ TODO
 |FuelUpdatePeriod|Interval in seconds for updating fuel consumption.|
 |SomethingAwaitsYouPeriod|Time in seconds between awarding "Something Awaits You".|
 |BaseHungerIncrease|Amount of hunger each crew member adds.|
-|BaseShipSpeed|Base speed of any ship, regardless of engine power. Used in the following formula: `BaseSpeed + (EnginePower * EnginePowerModifier - ShipWeight) * BaseSpeedLimit` (cannot be lower than 1).|
+|BaseShipSpeed|Base speed of any ship, regardless of engine power. Used in the following formula: `(BaseSpeed + (EnginePower * EnginePowerModifier - ShipWeight)) * BaseSpeedLimit` (cannot be lower than 1).|
 |BaseShipSpeedLimit|Scales the impact of EnginePower and ShipWeight on speed. Higher values increase their effect, while lower values make BaseShipSpeed more influential.|
 |ShipReversePenalty|Speed reduction multiplier applied when the ship is moving in reverse.|
 |EnginePowerModifier|Multiplier applied to engine power.|
 |BaseShipAcceleration|Value used in the following formula to control the ships acceleration: `(TargetSpeed * TurboMultiplier * (ReversePenalty) - Speed) * deltaTime * (baseAcceleration / SpeedIncrementUnit) + Speed * deltaTime`.|
 |BaseShipTurningSpeed|Value used to calculate the turning speed of the ship.|
 |EngineFuelDecrementUnit|Amount of fuel consumed by the engine per engine power.|
-|LightFuelDecrementUnit|Amount of fuel consumed by the lights.|
+|LightFuelDecrementUnit|Amount of fuel consumed by the prow-lamp.|
 |SonarRadius|Detection radius of the zub's sonar.|
 |SonarPulsePeriod|Interval in seconds between sonar pulses.|
 |SonarPulseInterval|Duration of each sonar pulse in seconds.|
 |DiveTime|Time it takes in seconds for the ship to zubmerge and transform into a zub.|
-
-
-## Navigation Constants
-
-Navigation Constants live in constants/navigationconstants.json.
+|SkeletonCrewDivision|Determines at what percentage of crew your ship has a *"skeleton crew"*, and cannot zail at full speed. Best interpreted as 100% / SkeletonCrewDivision. Completely unrelated to the skeleton crew required when boarding a vessel.|
+|CrewLonelinessDivision|Determines at what percentage of crew your Terror starts to increases faster.|
+|TerrorLonelinessMultiplier|Multiplier affecting Terror accumulation when under the CrewLonelinessDivision threshold.|
+|TurboSpeedMultiplier|Speed boost multiplier applied to your target speed during turbo mode.|
+|TurboFuelCostMultiplier|Fuel consumption multiplier during turbo mode.|
+|TurboPeculiarNoiseIncrease|Amount by which the [Peculiar Noises](https://sunlesssea.fandom.com/wiki/Peculiar_Noises) quality should increase during turbo mode.|
+|GloomUpdatePeriod|Interval in seconds for updating Gloom.|
+|GloomUpdatePeriodInLight|Interval in seconds for updating Gloom while in light.|
+|GloomUpdatePeriodUnderwater|Interval in seconds for updating Gloom while underwater.|
+|GloomThreshold|Amount of Gloom required to increase Terror.|
+|BaseGloomIncrease|Value used in the following formula to change gloom levels based on Gleam. **Gloom =** <br>- **Gleam 0**: `Gloom + (BaseGloomIncrease * 2 * TerribleLonelinessMultiplier)`<br> - **Gleam 1**: `Gloom + (BaseGloomIncrease * TerribleLonelinessMultiplier)`<br> - **Gleam 2**: `Gloom - BaseGloomIncrease`|
+|GleamCheckRadius|Radius around the ship in which checks are performed for Gleam-boosting objects.|
+|BaseTerrorIncrease|Amount of Terror added for each increase.|
+|BaseGleamIncrease|How much Gleam is added by the lighting condition. Bright: `+ BaseGleamIncrease`, Dim: `+ BaseGleamIncrease * 2`.|
+|DimAmbientThreshold|Threshold for the dim ambient light condition.|
+|BrightAmbientThreshold|Threshold for the bright ambient light condition.|
+|HeadlightGleamBonus|Bonus to Gleam for using the ship's prow-lamp.|
+|PortGleamBonus|Bonus to Gleam when near a port.|
+|RepairMinHullPercent|Minimum hull percentage required before you can do emergency repairs at Zee.|
+|RepairUpdatePeriod|Interval in seconds for updating repair progress.|
+|RepairSuppliesConsumed|Amount of supplies consumed per repair.|
+|RepairHullIncreased|Hull percentage restored per repair.|
+|SomethingAwaitsDateTimeIncrease|Amount of days to add to the ingame calender when "Something Awaits You" is awarded.|
+|LegacyDateTimeIncrease|Amount of days to add to the ingame calender after you die/retire and choose a new legacy.|
+|DefaultTileMappingRules|Default tile-preset used for creating a new chart (non-functional for unknown reasons, testing required).|
+|MaxTradeEntityPopulation|The maximum amount of neutral trading vessels can be on the map at once.|
+|WeatherDurationInDays|Duration of weather effects in ingame days.|
+|AllowCameraRotation|Whether the camera rotates with the ship's rotation. Does not rotate ingame text like landmark text and location names.|
+|MaxOxygen|Maximum oxygen level of your zub.|
+|OxygenIntervalUnit|Amount of oxygen to consume per second (?).|
+|OxygenTerrorMultiplier|Contrary to its name, this value does not multiply oxygen usage at higher terror, but instead replaces OxygenIntervalUnit in the formula.|
+|OxygenSurfaceMultiplier|Amount of oxygen to add to your zub when on the surface.|
+|CurrentsForce|Strength of ocean currents when in a zub.|
+|WitherweedSpawnChance|Percentage chance for witherweed to spawn in a tile.|
+|InteractableDurationInDays|Duration in ingame days for certain interactable objects to remain active. (Testing required, it is unclear when the function that removes Interactables is run)|
 
 **Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the constants.**
-
-TODO
 
 ## Miscellaneous Information and Notes
 
