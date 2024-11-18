@@ -55,7 +55,7 @@ Fields in other components that use/reference the quality component:
 |Field|Description|
 |-|-|
 |Id|The unique Id of the quality. See [Id availability](#id-availability) for availability.|
-|Name|The name of the quality. Some names are used as Identifiers, so changing them may cause issues. Examples include: `Luck`, `Memoirs: Your Past`, `Addressed As`, `A stranger`, `Memoirs: Quality of Lodgings`, `Hull`, `Terror`, `Almost Safe`. Possibly more.|
+|Name|The name of the quality. Some names are used as identifiers, so changing them may cause issues. Examples include: `Luck`, `Memoirs: Your Past`, `Addressed As`, `A stranger`, `Memoirs: Quality of Lodgings`, `Hull`, `Terror`, `Almost Safe`. Possibly more.|
 |Description|The text displayed when hovering over the quality in the Gazetteer. See [text formatting](#text-formatting) for formatting options.|
 |Image|Name of the image file in the images folder. See [image formatting](#image-formatting).|
 |Notes|Unused, but can be used for personal notes.|
@@ -167,7 +167,7 @@ Shops represent the individual shops in exchanges. Shops trade any arbitrary qua
 
 ## Availabilities
 
-Availaibilities represent individual qualities available in shops. Availabilities are sorted by Cost, with lowest being highest.
+Availabilities represent individual qualities available in shops. Availabilities are sorted by Cost, with lowest being highest.
 
 |Field|Description|
 |-|-|
