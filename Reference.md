@@ -173,8 +173,8 @@ Availabilities represent individual qualities available in shops. Availabilities
 |-|-|
 |Quality|The quality you are purchasing. Accepts an empty Quality component with an Id. `{"Id":number}`|
 |PurchaseQuality|The quality you are paying with. Accepts an empty PurchaseQuality component with an Id. `{"Id":number}`|
-|Cost|The price of the Quality expressed in PurchaseQuality. Set to 0 to disable entirely.|
-|SellPrice|The sell price of the Quality expressed in PurchaseQuality. Cannot be disabled, even if set to 0.|
+|Cost|The price of the Quality set in PurchaseQuality. Set to 0 to disable entirely.|
+|SellPrice|The sell price of the Quality set in PurchaseQuality. Cannot be disabled, even if set to 0.|
 
 ## Combat Constants
 
