@@ -167,7 +167,7 @@ Shops represent the individual shops in exchanges. Shops trade any arbitrary qua
 
 ## Availabilities
 
-Availabilities represent individual qualities available in shops. Availabilities are sorted by Cost, with lowest being highest.
+Availabilities represent individual qualities available in shops. Availabilities are sorted by Cost, with lowest cost being highest on the list.
 
 |Field|Description|
 |-|-|
