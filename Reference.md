@@ -192,18 +192,18 @@ Combat Constants largely govern variables related to combat and enemies. Beastie
 |SneakingDuration|The amount of seconds that a beastie spends sneaking towards the player ship.|
 |SneakingTransitionLength|The amount of seconds to transition into sneaking mode.|
 |SneakingMovementBonus|Speed boost for beasties while in sneaking mode.|
-|IronDamageCoefficient| Value used in the following formula to calculate how much Iron affects your attack damage: `damage + IronStat * IronDamageCoefficient`|
-|MirrorsWarmupCoefficient| Value used in the following formula to calculate how much Mirrors affect your warm-up time: `BaseWarmUp - (MirrorsWarmupCoefficient / 25) * Mirrors` (approximated formula)|
+|IronDamageCoefficient| Value used in the following formula to calculate how much Iron affects your attack damage: `damage + (IronStat * IronDamageCoefficient)`|
+|MirrorsWarmupCoefficient| Value used in the following formula to calculate how much Mirrors affect your warmup time: `BaseWarmUp - (MirrorsWarmupCoefficient / 25) * Mirrors` (approximated formula)|
 |VeilsAggroCoefficient|Value used in the following formula to calculate how much Veils affects the beasties' AwarenessRange: `AwarenessRange - (VeilsAggroCoefficient * Veils)`|
 |AggroRangeLightsOffModifier|Modifier for aggro range when the prow-lamp is turned off (applied before Veils bonus): `AwarenessRange * AggroRangeLightsOffModifier`|
-|IlluminatedWarmupCoefficient|Multiplier affecting warm-up times of attacks when you or a beastie is illuminated.|
+|IlluminatedWarmupCoefficient|Multiplier affecting warmup times of attacks when you or a beastie is illuminated.|
 |BeastieMinPercentHitChance|Minimum hit chance percentage for a beastie's attacks.|
 |CrewDamageHullThreshold|Hull damage threshold after which incoming attacks affect crew numbers.|
-|DamageVariationRange|Range of variation applied to damage values for attacks.<br>- `MinAttack = Round(damage - (damage * DamageVariationRange))`<br>- `MaxAttack = Round(damage + damage * DamageVariationRange)`|
+|DamageVariationRange|Range of variation applied to damage values for attacks.<br>- `MinAttack = Round(damage - (damage * DamageVariationRange))`<br>- `MaxAttack = Round(damage + (damage * DamageVariationRange))`|
 |MaxDistanceShuttlersWillChase|Maximum distance a neutral vessel will chase its target. Testing required.|
 |BeastieItemUseInterval|Interval in seconds for how often a beastie uses items.|
-|MinExoticSpawnRadius|Minimum radius around your ship where summoned exotic entities can spawn.|
-|MaxExoticSpawnRadius|Maximum radius around your ship where summoned exotic entities can spawn.|
+|MinExoticSpawnRadius|Minimum radius around your ship where summoned exotic beasties can spawn.|
+|MaxExoticSpawnRadius|Maximum radius around your ship where summoned exotic beasties can spawn.|
 |ChanceOfFleePercentage|Should function as a percentage chance that a beastie will flee, but this was never implemented, and the beastie attacks instead.|
 |StaticBeastieAttackRange|Maximum attack range for beastie attacks while in the Dormant Static behaviour state (most likely the state enemies are in while off-screen).|
 |StaticBeastieAwakeTime|The amount of seconds it takes for a Dormant Static beastie to awake.|
@@ -224,7 +224,7 @@ Navigation Constants largely govern variables related to navigation, stats and r
 |BaseShipSpeedLimit|Scales the impact of EnginePower and ShipWeight on speed. Higher values increase their effect, while lower values make BaseShipSpeed more influential.|
 |ShipReversePenalty|Speed reduction multiplier applied when the ship is moving in reverse.|
 |EnginePowerModifier|Multiplier applied to engine power.|
-|BaseShipAcceleration|Value used in the following formula to control the ships acceleration: `(TargetSpeed * TurboMultiplier * (ReversePenalty) - Speed) * deltaTime * (baseAcceleration / SpeedIncrementUnit) + Speed * deltaTime`.|
+|BaseShipAcceleration|Value used in the following formula to control the ships acceleration: `(TargetSpeed * TurboMultiplier * (IsReversing ? ReversePenalty : 1) - Speed) * deltaTime * (BaseShipAcceleration / SpeedIncrementUnit) + Speed * deltaTime`.<br><sub>The ternary (?:) checks if the ship is reversing; if true, it applies ReversePenalty, otherwise it uses 1.</sub>|
 |BaseShipTurningSpeed|Value used to calculate the turning speed of the ship.|
 |EngineFuelDecrementUnit|Amount of fuel consumed by the engine per engine power.|
 |LightFuelDecrementUnit|Amount of fuel consumed by the prow-lamp.|
@@ -234,8 +234,8 @@ Navigation Constants largely govern variables related to navigation, stats and r
 |DiveTime|Time it takes in seconds for the ship to zubmerge and transform into a zub.|
 |SkeletonCrewDivision|Determines at what percentage of crew your ship has a *"skeleton crew"*, and cannot zail at full speed. Best interpreted as 100% / SkeletonCrewDivision. Completely unrelated to the skeleton crew required when boarding a vessel.|
 |CrewLonelinessDivision|Determines at what percentage of crew your Terror starts to increases faster.|
-|TerrorLonelinessMultiplier|Multiplier affecting Terror accumulation when under the CrewLonelinessDivision threshold.|
-|TurboSpeedMultiplier|Speed boost multiplier applied to your target speed during turbo mode.|
+|TerrorLonelinessMultiplier|Multiplier affecting Terror accumulation when under athe CrewLonelinessDivision threshold.|
+|TurboSpeedMultiplier|Speed boost multiplier applied to your ship's target speed during turbo mode.|
 |TurboFuelCostMultiplier|Fuel consumption multiplier during turbo mode.|
 |TurboPeculiarNoiseIncrease|Amount by which the [Peculiar Noises](https://sunlesssea.fandom.com/wiki/Peculiar_Noises) quality should increase during turbo mode.|
 |GloomUpdatePeriod|Interval in seconds for updating Gloom.|
@@ -244,8 +244,8 @@ Navigation Constants largely govern variables related to navigation, stats and r
 |GloomThreshold|Amount of Gloom required to increase Terror.|
 |BaseGloomIncrease|Value used in the following formula to change gloom levels based on Gleam. **Gloom =** <br>- **Gleam 0**: `Gloom + (BaseGloomIncrease * 2 * TerribleLonelinessMultiplier)`<br> - **Gleam 1**: `Gloom + (BaseGloomIncrease * TerribleLonelinessMultiplier)`<br> - **Gleam 2**: `Gloom - BaseGloomIncrease`|
 |GleamCheckRadius|Radius around the ship in which checks are performed for Gleam-boosting objects.|
-|BaseTerrorIncrease|Amount of Terror added for each increase.|
-|BaseGleamIncrease|How much Gleam is added by the lighting condition. Bright: `+ BaseGleamIncrease`, Dim: `+ BaseGleamIncrease * 2`.|
+|BaseTerrorIncrease|Amount of Terror added when Gloom reaches the threshold.|
+|BaseGleamIncrease|How much Gleam is added by the lighting condition. Bright: `+ BaseGleamIncrease * 2`, Dim: `+ BaseGleamIncrease`.|
 |DimAmbientThreshold|Threshold for the dim ambient light condition.|
 |BrightAmbientThreshold|Threshold for the bright ambient light condition.|
 |HeadlightGleamBonus|Bonus to Gleam for using the ship's prow-lamp.|
@@ -257,7 +257,7 @@ Navigation Constants largely govern variables related to navigation, stats and r
 |SomethingAwaitsDateTimeIncrease|Amount of days to add to the ingame calender when "Something Awaits You" is awarded.|
 |LegacyDateTimeIncrease|Amount of days to add to the ingame calender after you die/retire and choose a new legacy.|
 |DefaultTileMappingRules|Default tile-preset used for creating a new chart (non-functional for unknown reasons, testing required).|
-|MaxTradeEntityPopulation|The maximum amount of neutral trading vessels can be on the map at once.|
+|MaxTradeEntityPopulation|The maximum amount of neutral trading vessels that can be on the map at once.|
 |WeatherDurationInDays|Duration of weather effects in ingame days.|
 |AllowCameraRotation|Whether the camera rotates with the ship's rotation. Does not rotate ingame text like landmark text and location names.|
 |MaxOxygen|Maximum oxygen level of your zub.|
