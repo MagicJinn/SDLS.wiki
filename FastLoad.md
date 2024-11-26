@@ -1,10 +1,10 @@
-## What is fastload?
+## What is Fastload?
 
-FastLoad is an optimization that reduces loadtimes by about 15-20 seconds<sup>[1]</sup> by frontloading the data repositories<sup>[2]</sup> asynchronously. Normally, when loading a save from the main menu, the data repositories are loaded and cached, which can take about 30 seconds to do, and will halt save loading while this process completes. FastLoad initiates this loading process in the background as soon as the game starts, allowing it to be complete by the time the player loads a save.
+FastLoad is an optimization that reduces loadtimes by up to 15-20 seconds<sup>[1]</sup> by frontloading the data repositories<sup>[2]</sup> asynchronously. Normally, when loading a save from the main menu, the data repositories are loaded and cached, which can take about 30 seconds to do, and will halt save loading while this process completes. FastLoad initiates this loading process in the background as soon as the game starts, allowing it to be complete by the time the player loads a save.
 
 ### Upsides
 
-- Substantial load time reduction, saving about 15-20 seconds in total.
+- Substantial load time reduction, saving up to 15-20 seconds in total.
 - Most game data is loaded at launch, meaning you can load up the game, walk away for a bit or do something else on your computer, and not have to worry about a second loading screen when you return.
 
 ### (Potential) Drawbacks

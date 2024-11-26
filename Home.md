@@ -19,7 +19,7 @@ Have something to say? Here's where you can say it:
 
 Sunless Data Loading Simplified (SDLS) is both a modders tool and a clientside mod that allows for Sunless Sea mod creation and loading, without (most of) the jank. About 65% of the fields in a Sunless Sea .json are unused, and this mod allows you to safely remove them!
 
-It also [increases loading speed](Fastload)!
+It also [increases loading speed](Fastload), and adds quality of life features like [LoadIntoSave](LoadIntoSave)!
 
 ### For players
 
