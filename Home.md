@@ -26,7 +26,8 @@ It also [increases loading speed](Fastload), and adds quality of life features l
 #### Current features
 
 - SDLS allows players to load .sdls mods natively*, meaning mod authors can distribute the SDLS mod without having to convert it to a .json file.
-- [Fastload](Fastload): Reduces load times by about 15-20 seconds by frontloading data repositories asynchronously, even with no mods installed.
+- [Fastload](Fastload): Reduces load times by up to 15-20 seconds by frontloading data repositories asynchronously, even with no mods installed.
+- [LoadIntoSave](LoadIntoSave): Immediately loads the most recent save when the game starts (as if the continue button is pressed) to remove the requirement for manual interaction.
 
 <sub>* *SDLS is a compatibility layer, meaning the mods are converted to .json files before being loaded into the game.*</sub>
 
@@ -36,8 +37,7 @@ SDLS will allow for merging of SDLS mods, which will combine all mod JSON into a
 
 Currently, adding new events to a location or new shops to the game overwrites existing content, causing compatibility issues between mods. SDLS will address this by allowing:
 
-- New events to be added to locations without overwriting existing ones (at said location).
-- New shops to be added to the game without overwriting (**all**) existing shops.
+- Combine events, shops, and quality edits from multiple mods without overwriting existing content.
 - Logging of conflicts to make diagnosing issues easier.
 - And more!
 
@@ -90,7 +90,7 @@ See below an example of the difference between a basegame JSON quality and an SD
 ## Future plans
 
 - Mod merging. The ability to merge all mods into a single mod internally, allowing for compatibility between mods that touch the same areas, edit the same qualities, add new shops, etc.
-- Additional official loaded data support. Currently, SDLS officially supports Qualities, Events, and Constants, but the other moddable JSONs will be refined.
+- Additional official loaded data support. Currently, SDLS officially supports Qualities, Events, Shops, and Constants, but the other moddable JSONs will be refined.
 
 **Special thanks:**
 
