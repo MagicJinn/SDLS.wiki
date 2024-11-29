@@ -2,10 +2,11 @@
 
 ## 1.5.0 📚🏎️
 
-- Significant performance improvements. SDLS JSON compilation takes 81% less time. (9 seconds -> 1.7 seconds, with basegame events.json and qualities.json as a benchmark)
-- Added [Fastload](fastload), which loads your game 15-20 seconds faster than before, regardless of installed mods (enabled by default).
+- Significant performance improvements. SDLS JSON compilation takes 81% less time. (9 seconds -> 1.7 seconds, with basegame events.json and qualities.json as a benchmark).
+- Added [Fastload](fastload), which loads your game up to 15-20 seconds faster than before, regardless of installed mods (enabled by default).
+- Added [LoadIntoSave](loadintosave), which automatically loads your save file once the game starts, requiring no input from the player (enabled by default).
 - JSON processing now runs async, so it doesn't cause the game to freeze when loading.
-- Documentation! Added a [!!!beginners guide](beginnersguide), [!!!general tutorials](tutorials) and a [reference page](reference).
+- Documentation! Added a [beginners guide (WIP)](Tutorials/Beginner-Tutorials.md), [general tutorials (WIP)](Tutorials/General-Tutorials.md) and a [reference page](reference).
 - Added cleanup config option, which will delete the files SDLS created when the game is closed (enabled by default).
 - Debug timers, which will log the time it takes to run various functions, like compiling the JSON files (disabled by default).
 - Added official support for constants (combatconstants.json, navigationconstants.json).
