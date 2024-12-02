@@ -221,7 +221,7 @@ Navigation Constants largely govern variables related to navigation, stats and r
 |FuelUpdatePeriod|Interval in seconds for updating fuel consumption.|
 |SomethingAwaitsYouPeriod|Time in seconds between awarding "Something Awaits You".|
 |BaseHungerIncrease|Amount of hunger each crew member adds.|
-|BaseShipSpeed|Base speed of any ship, regardless of engine power. Used in the following formula: `(BaseSpeed + (EnginePower * EnginePowerModifier - ShipWeight)) * BaseSpeedLimit` (cannot be lower than 1).|
+|BaseShipSpeed|Base speed of any ship, regardless of engine power. Used in the following formula: `BaseSpeed + ((EnginePower * EnginePowerModifier - ShipWeight) * BaseSpeedLimit)` (cannot be lower than 1).|
 |BaseShipSpeedLimit|Scales the impact of EnginePower and ShipWeight on speed. Higher values increase their effect, while lower values make BaseShipSpeed more influential.|
 |ShipReversePenalty|Speed reduction multiplier applied when the ship is moving in reverse.|
 |EnginePowerModifier|Multiplier applied to engine power.|
