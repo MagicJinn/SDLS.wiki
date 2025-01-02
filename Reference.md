@@ -282,9 +282,10 @@ To ensure compatibility and prevent conflicts, it's recommended to use Id number
 Some fields, usually descriptions, support text formatting. The following options are available:
 
 - `\r\n` for line breaks ↩
-- `[text]` for green text
+- `[text]` for green text, preceded and followed by a linebreak
 - `<i>text</i>` for *italics*
 - `<b>text</b>` for **bold**
+- `<color=#HEXff>text</color>` for colored text (where HEX is a 6-digit hex color code)
 - Possibly more HTML-style tags
 
 ### Image Formatting
