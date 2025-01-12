@@ -234,8 +234,8 @@ Navigation Constants largely govern variables related to navigation, stats and r
 |SonarPulseInterval|Duration of each sonar pulse in seconds.|
 |DiveTime|Time it takes in seconds for the ship to zubmerge and transform into a zub.|
 |SkeletonCrewDivision|Determines at what percentage of crew your ship has a *"skeleton crew"*, and cannot zail at full speed. Best interpreted as 100% / SkeletonCrewDivision. Completely unrelated to the skeleton crew required when boarding a vessel.|
-|CrewLonelinessDivision|Determines at what percentage of crew your Terror starts to increases faster.|
-|TerrorLonelinessMultiplier|Multiplier affecting Terror accumulation when under athe CrewLonelinessDivision threshold.|
+|CrewLonelinessDivision|Determines at what percentage of crew your Terror starts to increase faster.|
+|TerrorLonelinessMultiplier|Multiplier affecting Terror accumulation when under the CrewLonelinessDivision threshold.|
 |TurboSpeedMultiplier|Speed boost multiplier applied to your ship's target speed during turbo mode.|
 |TurboFuelCostMultiplier|Fuel consumption multiplier during turbo mode.|
 |TurboPeculiarNoiseIncrease|Amount by which the [Peculiar Noises](https://sunlesssea.fandom.com/wiki/Peculiar_Noises) quality should increase during turbo mode.|
@@ -263,7 +263,7 @@ Navigation Constants largely govern variables related to navigation, stats and r
 |AllowCameraRotation|Whether the camera rotates with the ship's rotation. Does not rotate ingame text like landmark text and location names.|
 |MaxOxygen|Maximum oxygen level of your zub.|
 |OxygenIntervalUnit|Amount of oxygen to consume per second (?).|
-|OxygenTerrorMultiplier|Contrary to its name, this value does not multiply oxygen usage at higher terror, but instead replaces OxygenIntervalUnit in the formula.|
+|OxygenTerrorMultiplier|Contrary to its name, this value does not multiply oxygen usage at higher terror, but instead replaces OxygenIntervalUnit in the formula when at higher terror.|
 |OxygenSurfaceMultiplier|Amount of oxygen to add to your zub when on the surface.|
 |CurrentsForce|Strength of ocean currents when in a zub.|
 |WitherweedSpawnChance|Percentage chance for witherweed to spawn in a tile.|
