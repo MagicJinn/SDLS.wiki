@@ -251,7 +251,6 @@ Navigation Constants largely govern variables related to navigation, stats and r
 |BrightAmbientThreshold|Threshold for the bright ambient light condition.|
 |HeadlightGleamBonus|Bonus to Gleam for using the ship's prow-lamp.|
 |PortGleamBonus|Bonus to Gleam when near a port.|
-|RepairMinHullPercent|Minimum hull percentage required before you can do emergency repairs at Zee.|
 |RepairUpdatePeriod|Interval in seconds for updating repair progress.|
 |RepairSuppliesConsumed|Amount of supplies consumed per repair.|
 |RepairHullIncreased|Hull percentage restored per repair.|
