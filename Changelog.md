@@ -1,5 +1,11 @@
 # Changelogs in reverse chronological order
 
+## 1.6.0
+
+- Fixed a crash when launching the game with the mod before the game had extracted into persistentDataPath.
+- Increased basegame loading speed by about 15%.
+- Added a loading bar to show FastLoad progress.
+
 ## 1.5.0 📚🏎️
 
 - Significant performance improvements. SDLS JSON compilation takes 81% less time. (9 seconds -> 1.7 seconds, with basegame events.json and qualities.json as a benchmark).
