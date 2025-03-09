@@ -26,7 +26,7 @@ It also [increases loading speed](Fastload), and adds quality of life features l
 #### Current features
 
 - SDLS allows players to load .sdls mods natively*, meaning mod authors can distribute the SDLS mod without having to convert it to a .json file.
-- [Fastload](Fastload): Reduces load times by up to 15-20 seconds by frontloading data repositories asynchronously, even with no mods installed.
+- [Fastload](Fastload): Reduces load times by up to 5-15 seconds by frontloading data repositories asynchronously and patching methods to be more performant, even with no mods installed.
 - [LoadIntoSave](LoadIntoSave): Immediately loads the most recent save when the game starts (as if the continue button is pressed) to remove the requirement for manual interaction.
 
 <sub>* *SDLS is a compatibility layer, meaning the mods are converted to .json files before being loaded into the game.*</sub>
