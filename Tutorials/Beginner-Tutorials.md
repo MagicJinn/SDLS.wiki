@@ -25,6 +25,8 @@ Below are a few options for text editors/IDE's. This is not an exhaustive list, 
 |[VSCodium](https://github.com/VSCodium/vscodium/releases)|For Microsoft haters. Raw source code for Visual Studio Code, without the Microsoft additions. All the great features of VSCode, but you might run into problems installing certain extensions.|
 |[Cursor](https://www.cursor.com/)|Visual Studio Code fork with AI integration. Good for people who want to use AI to improve their workflow.|
 
+I am sure I have missed many good text editors in this section. Feel free to browse around and suggest additions to this list!
+
 When editing existing content, it's essential to understand how the game loads data from JSON files. Due to limitations in Sunless Sea and SDLS 1.5.0 (current), a general rule applies: to modify existing content, including nested content, **you must replace the content entirely**.
 
 Lets start with an example. You've made a mod that adds a new item, a Jar of Insanity, and you're sure the Alarming Scholar would take an interest, so you want to add it to the assortment of items she (he?) buys. Here are the steps you would follow.
@@ -32,11 +34,11 @@ Lets start with an example. You've made a mod that adds a new item, a Jar of Ins
 1. Navigate to and open `%localappdata%low/Failbetter Games/Sunless Sea/entities/events.json`
 2. Locate the event you want to add a ChildBranches component to (The Alarming Scholar). CTRL + F can help with this.
 3. Find the base of this event. VSCode Breadcrumbs can help with this. Copy the entirety of it (From the opening `{` to the closing `}`).
-4. Create a file in `Failbetter Games/Sunless Sea/addons/YOUR_MOD_NAME/entities` called `eventsSDLS.json` or `events.sdls` (SDLS.json is recommended while editing to help your IDE recognize the language, .sdls is recommended when distributing your mod).
+4. Create a file in `Failbetter Games/Sunless Sea/addons/YOUR_MOD_NAME/entities` called `eventsSDLS.json` or `events.sdls` (`name`SDLS.json is recommended while editing to help your IDE recognize the language, `name`.sdls is recommended when distributing your mod).
 5. In your file, create an array, and paste the event inside: `[`**your event**`]`.
 6. Add the new ChildBranch component to ChildBranches.
 
-If done correctly, your version of the event has overwritten the old event. Be aware that the new copied event should contain **all** original ChildBranches, not just yours! For qualities, shops, etc, the process should be extremely similar.
+If done correctly, your version of the event has overwritten the old event. Be aware that the new copied event should contain **all** original ChildBranches, not just yours! For qualities, shops, etc, the process should be extremely similar. Also worth noting is that since the Jar of Insanity is its own unique item, for it, you do *not* need to override any existing qualities. You can simply create an empty file called `qualities.json` in the addon folder, and add your qualities to it.
 
 We are now ready to create our first mod. For this, you will nagivate to `C:\Users\USERNAME\AppData\LocalLow\Failbetter Games\Sunless Sea`, which can also be written as `%localappdata%low\Failbetter Games\Sunless Sea`, which we will refer to as the PersistentDataPath. Inside this folder, you will find several subfolders. The folders named **constants**, **encyclopedia**, **entities**, **geography**, and **images** are of particular interest to modders; however, they contain the base game's content files and should not be modified directly. Instead, we will go into the folder called addon and create a folder here, with the name of your mod. Inside this folder, we can structure our mod. The game will attempt to load the folders mentioned earlier from this location, as well as the main folder, with the notable exception of **images**, which are only loaded from the base folder. What follows is a list of all JSON files the game tries to load on startup:
 
@@ -96,6 +98,31 @@ Now lets add some functionality to our quality. In most cases, the functionality
 ```
 
 Inkeeping with the theme of the quality, equipping it will reduce your pages (although there is an argument to be made it should increase Terror instead, which is possible, but comes with unintended consequences, because it is a capped quality).
+
+Due to the nature of the Sunless Sea JSON structure, some things might feel unintuitive or redundant. SDLS improves, but doesn’t fix all of these quirks. For example, the ideal format for an Enhancements list might look like this:
+
+```json
+[{
+    "Id": 123456,
+    "Level": 5
+ },
+ {...}
+]
+```
+
+But due to both limitations and the design philosophy of SDLS, you’ll actually need to write it like this:
+
+```json
+[{
+    "AssociatedQuality": {
+        "Id": 123456
+    },
+    "Level": 5
+ }, {...}
+]
+```
+
+You’ll see more examples like this throughout the guide, so it's a good idea to keep the [Reference](https://github.com/MagicJinn/SDLS/wiki/Reference) page on hand. These quirks are part of how SDLS works and will not change in future updates.
 
 Giving a quality an enhancement is only one of two ways to give it inherit functionality. The second is UseEvent. If a quality has a UseEvent property, right-clicking it will allow you to trigger the event specified. Examples include Officers, some combat items, and [Strategic Information](https://sunlesssea.fandom.com/wiki/Strategic_Information). Giving a quality a UseEvent looks like this:
 
