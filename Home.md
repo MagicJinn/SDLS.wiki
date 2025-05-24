@@ -21,15 +21,18 @@ Sunless Data Loading Simplified (SDLS) is both a modders tool and a clientside m
 
 It also [increases loading speed](Fastload), and adds quality of life features like [LoadIntoSave](LoadIntoSave)!
 
-### For players
+### For players*
 
 #### Current features
 
 - SDLS allows players to load .sdls mods natively*, meaning mod authors can distribute the SDLS mod without having to convert it to a .json file.
 - [Fastload](Fastload): Reduces load times by up to 5-15 seconds by frontloading data repositories asynchronously and patching methods to be more performant, even with no mods installed.
 - [LoadIntoSave](LoadIntoSave): Immediately loads the most recent save when the game starts (as if the continue button is pressed) to remove the requirement for manual interaction.
+- [AutoImporter](AutoImporter) Automatically imports new stories into your game, without the need for manual interaction, or to log in to your Fallen London account.
 
 <sub>* *SDLS is a compatibility layer, meaning the mods are converted to .json files before being loaded into the game.*</sub>
+
+<sub>* *If you are a modder, it is recommended to turn some or all of these features off (notably FastLoad), as they hinder troubleshooting in a development environment.*</sub>
 
 #### Planned features
 
