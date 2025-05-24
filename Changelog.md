@@ -2,7 +2,7 @@
 
 ## 1.7.0
 
-- Added a story Auto Importer, which automatically downloads new stories when they become available without having to log in.
+- Added the AutoImporter, which automatically downloads new stories when they become available without having to log in.
 - Fixed an error in the log.
 
 ## 1.6.0
