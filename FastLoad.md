@@ -10,7 +10,7 @@ FastLoad is an optimization that reduces load times by up to 5-15 seconds<sup>[1
 ### (Potential) Drawbacks
 
 - Slightly increased initial startup time. FastLoad increases performance overall, but the initial startup time is slightly longer due to background loading and the intro patch. The total time saved by using FastLoad typically outweighs this minor increase, so it should still leave you with a significant net performance gain.
-- (Possible) save loading errors. If something goes catastrophically wrong and you load your save before the repositories initialize (this should never happen and has never occurred during testing), you may encounter an error. Don't panic; your save file should still be intact, the game just failed to load it properly. Disable FastLoad in the config and try again.
+- (Possible) save loading errors. If something goes catastrophically wrong and you load your save before the repositories initialize (**this should never happen and has never occurred during testing**), you may encounter an error. Don't panic; your save file should still be intact, the game just failed to load it properly. Disable FastLoad in the config and try again.
 - If a mod is coded wrong or causes errors, the game freezes up while loading, instead of showing an error when loading a save.
 
 ### Notes

@@ -2,7 +2,7 @@
 
 ## 1.7.0
 
-- Added the AutoImporter, which automatically downloads new stories when they become available without having to log in.
+- Added the AutoImporter, which automatically downloads new stories when they become available without having to log in to your Fallen London account (enabled by default).
 - Fixed an error in the log.
 
 ## 1.6.0
