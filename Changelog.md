@@ -1,5 +1,10 @@
 # Changelogs in reverse chronological order
 
+## 1.7.0
+
+- Added a story Auto Importer, which automatically downloads new stories when they become available without having to log in.
+- Fixed an error in the log.
+
 ## 1.6.0
 
 - Fixed a crash when launching the game with the mod before the game had extracted into persistentDataPath.
