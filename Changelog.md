@@ -1,8 +1,14 @@
 # Changelogs in reverse chronological order
 
+## 1.8.0
+
+- Patched CopyFilesFromEmbeddedArchiveToFileSystem to be about 100+ times faster than before, and to also not override existing files, which should make modding easier.
+- Fixed a minor issue where AutoImporter would freak out if you (or FailBetter) were offline.
+- Fixed a minor error in the log, which may or may not improve startup times.
+
 ## 1.7.0
 
-- Added the AutoImporter, which automatically downloads new stories when they become available without having to log in to your Fallen London account (enabled by default).
+- Added the [AutoImporter](autoimporter), which automatically downloads new stories when they become available without having to log in to your Fallen London account (enabled by default).
 - Fixed an error in the log.
 
 ## 1.6.0
