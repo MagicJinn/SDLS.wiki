@@ -1,8 +1,8 @@
 # Changelogs in reverse chronological order
 
-## 1.8.0
+## 1.8.0 📁
 
-- Patched CopyFilesFromEmbeddedArchiveToFileSystem to be about 100+ times faster than before, and to also not override existing files, which should make modding easier.
+- Patched CopyFilesFromEmbeddedArchiveToFileSystem to be about 100+ times faster than before, which should save a few seconds, and to also not override existing files, which should make modding easier.
 - Fixed a minor issue where AutoImporter would freak out if you (or FailBetter) were offline.
 - Fixed a minor error in the log, which may or may not improve startup times.
 
