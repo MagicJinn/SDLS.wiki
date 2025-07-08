@@ -99,7 +99,7 @@ ChildBranches represent the choices available within the story tree of an event.
 |Field|Description|
 |-|-|
 |Name|The name of the branch.|
-|Description|The description of the branch.See [text formatting](#text-formatting) for formatting options.|
+|Description|The description of the branch. See [text formatting](#text-formatting) for formatting options.|
 |DefaultEvent|The event that fires if you lose the branch's challenge, or none is provided. Accepts a DefaultEvent component.|
 |RareDefaultEvent|An alternate event that fires based on RareDefaultEventChance. Accepts a RareDefaultEvent component.|
 |RareDefaultEventChance|The chance RareDefaultEvent fires, between 1 and 100 (inclusive).|
