@@ -73,12 +73,12 @@ Every quality needs a few important properties. Let's give it a name `"Name": "J
 
 Which results in an Id of 5005021.
 
-We now have our quality, but it's a bit bland and minimal. We can give it a little more flavour by adding more properties. We will add a description `"Description": "A jar of murky yellow liquid, almost indistinguisable from honey."` and an image `"Image": "honey"`. Both of these properties are self-explanatory and more info about them can be found in the reference.
+We now have our quality, but it's a bit bland and minimal. We can give it a little more flavour by adding more properties. We will add a description `"Description": "A jar of murky yellow liquid, almost indistinguishable from honey."` and an image `"Image": "honey"`. Both of these properties are self-explanatory and more info about them can be found in the reference.
 
 ```json
 [{
     "Name": "Jar Of Insanity",
-    "Description": "A jar of murky yellow liquid, almost indistinguisable from honey.",
+    "Description": "A jar of murky yellow liquid, almost indistinguishable from honey.",
     "Image": "honey",
     "Nature": "Thing",
     "Category": "Curiosity",
@@ -137,7 +137,7 @@ For testing purposes, we set the Jar Of Insanity to open the Alarming Scholar ev
 ```json
 [{
     "Name": "Jar Of Insanity",
-    "Description": "A jar of murky yellow liquid, almost indistinguisable from honey.",
+    "Description": "A jar of murky yellow liquid, almost indistinguishable from honey.",
     "Image": "honey",
     "Nature": "Thing",
     "Category": "Curiosity",
