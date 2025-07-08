@@ -27,7 +27,7 @@ Below are a few options for text editors/IDE's. This is not an exhaustive list, 
 
 I am sure I have missed many good text editors in this section. Feel free to browse around and suggest additions to this list!
 
-When editing existing content, it's essential to understand how the game loads data from JSON files. Due to limitations in Sunless Sea and SDLS 1.5.0 (current), a general rule applies: to modify existing content, including nested content, **you must replace the content entirely**.
+When editing existing content, it's essential to understand how the game loads data from JSON files. Due to limitations in Sunless Sea and SDLS 1.8.0 (current), a general rule applies: to modify existing content, including nested content, **you must replace the content entirely**.
 
 Lets start with an example. You've made a mod that adds a new item, a Jar of Insanity, and you're sure the Alarming Scholar would take an interest, so you want to add it to the assortment of items she (he?) buys. Here are the steps you would follow.
 
