@@ -39,7 +39,7 @@ Any component that references events *does not* require an Id, except for LinkTo
 |Category|Determines the storylet color and some special effects. Options:<br>- "Unspecialised"<sup>(default)</sup><br>- "Ambition" <sup>(silver)</sup><br>- "Episodic" <sup>(Plays a transition sound, stops music. Bronze.)</sup><br>- "QuesticleStart" <sup>(Plays a transition sound, stops music. Red.)</sup><br>- "QuesticleEnd" <sup>(bronze)</sup><br>- "Gold" <sup>(gold)</sup><br>- "Seasonal" <sup>(blue)</sup>|
 |LogInJournalAgainstQuality|Should technically create a log component based on this event and the specified quality, but this is untested.|
 
-**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit any title event.**
+**Note: Due to limitations in Sunless Sea and SDLS 1.8.0 (current) and below, only 1 mod can edit any title event.**
 
 ## Qualities
 
@@ -152,7 +152,7 @@ Exchanges represents all shops (and surprisingly, the shipyard) in a port. Shops
 |Shops|Every single individual shop that is available at the current port. Accepts an array of Shops components.|
 |SettingIds|An array of settings the exchanges will appear in. See [Setting](#setting). <sup>Example: [MARKET OF HUNGERS](https://sunlesssea.fandom.com/wiki/Iron_Republic#Shops)</sup>|
 
-**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the exchanges at any particular port.**
+**Note: Due to limitations in Sunless Sea and SDLS 1.8.0 (current) and below, only 1 mod can edit the exchanges at any particular port.**
 
 ## Shops
 
@@ -209,7 +209,7 @@ Combat Constants largely govern variables related to combat and enemies. Beastie
 |StaticBeastieAttackRange|Maximum attack range for beastie attacks while in the Dormant Static behaviour state (most likely the state enemies are in while off-screen).|
 |StaticBeastieAwakeTime|The amount of seconds it takes for a Dormant Static beastie to awake.|
 
-**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the constants.**
+**Note: Due to limitations in Sunless Sea and SDLS 1.8.0 (current) and below, only 1 mod can edit the constants.**
 
 ## Navigation Constants
 
@@ -268,7 +268,7 @@ Navigation Constants largely govern variables related to navigation, stats and r
 |WitherweedSpawnChance|Percentage chance for witherweed to spawn in a tile.|
 |InteractableDurationInDays|Duration in ingame days for certain interactable objects to remain active. (Testing required, it is unclear when the function that removes Interactables is run)|
 
-**Note: Due to limitations in Sunless Sea and SDLS 1.5.0 (current) and below, only 1 mod can edit the constants.**
+**Note: Due to limitations in Sunless Sea and SDLS 1.8.0 (current) and below, only 1 mod can edit the constants.**
 
 ## Miscellaneous Information and Notes
 
