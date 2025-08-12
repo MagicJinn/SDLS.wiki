@@ -4,7 +4,7 @@ Components will be referred to by their internal names, regardless of singular o
 
 ## Events
 
-Events represent stories and are the main way you interact with the game. They are organized in a tree-like structure, with events leading to their child events. When you see an event displayed at a location in the game, it's called a storylet. Events live in entities/events.json.
+Events represent stories and are the main way you interact with the game. They are organized in a tree-like structure, with events leading to their child events. When you see an event displayed at a location in the game, it's called a storylet. Events live inside entities/events.json.
 
 Fields in other components that use/reference the events component:
 
@@ -43,7 +43,7 @@ Any component that references events *does not* require an Id, except for LinkTo
 
 ## Qualities
 
-Qualities represent goods, statuses, progression, ships, and much more. Basically, if you can "have" it, it's a quality. Qualities live in entities/qualities.json.
+Qualities represent goods, statuses, progression, ships, and much more. Basically, if you can "have" it, it's a quality. Qualities live inside entities/qualities.json.
 
 Fields in other components that use/reference the quality component:
 
@@ -83,9 +83,7 @@ Fields in other components that use/reference the quality component:
 
 ## Areas
 
-Storylets are often found at areas. Areas can be ports, but also other miscellaneous areas, like The Surface, Chasms/Abysses, and more. While areas and Storylets are sometimes confused or mentioned interchangeably ([Fallen London](https://sunlesssea.miraheze.org/wiki/Fallen_London), with its sister Storylet [London](https://sunlesssea.miraheze.org/wiki/London!)!), they are not the same.
-
-Areas live in entities/areas.json.
+Storylets are often found at areas. Areas can be ports, but also other miscellaneous areas, like The Surface, Chasms/Abysses, and more. While areas and Storylets are sometimes confused or mentioned interchangeably ([Fallen London](https://sunlesssea.miraheze.org/wiki/Fallen_London), with its sister Storylet [London](https://sunlesssea.miraheze.org/wiki/London!)!), they are not the same. Areas live inside entities/areas.json.
 
 |Field|Description|
 |-|-|
@@ -190,7 +188,7 @@ QualitiesAffected represent all the qualities that will be altered as a result o
 
 ## Exchanges
 
-Exchanges represents all shops (and surprisingly, the shipyard) in a port. Shops sell goods and curiosity qualities, and shipyards sell ships! Exchanges live in entities/exchanges.json.
+Exchanges represents all shops (and surprisingly, the shipyard) in a port. Shops sell goods and curiosity qualities, and shipyards sell ships! Exchanges live inside entities/exchanges.json.
 
 |Field|Description|
 |-|-|
@@ -226,7 +224,7 @@ Availabilities represent individual qualities available in shops. Availabilities
 
 ## Combat Constants
 
-Combat Constants largely govern variables related to combat and enemies. Beastie in this context means any enemy vessel or creature. Combat Constants live in constants/combatconstants.json.
+Combat Constants largely govern variables related to combat and enemies. Beastie in this context means any enemy vessel or creature. Combat Constants live inside constants/combatconstants.json.
 
 |Field|Description|
 |-|-|
@@ -260,7 +258,7 @@ Combat Constants largely govern variables related to combat and enemies. Beastie
 
 ## Navigation Constants
 
-Navigation Constants largely govern variables related to navigation, stats and resource management. Gloom in this context is a semi-hidden stat and can be seen as a milliTerror (0.1 Terror). While some fields specify they affect Terror, they may instead influence Gloom, which indirectly increases Terror upon reaching its cap. Gleam in this context is a hidden variable that tracks the amount of light the ship is in. Navigation Constants live in constants/navigationconstants.json.
+Navigation Constants largely govern variables related to navigation, stats and resource management. Gloom in this context is a semi-hidden stat and can be seen as a milliTerror (0.1 Terror). While some fields specify they affect Terror, they may instead influence Gloom, which indirectly increases Terror upon reaching its cap. Gleam in this context is a hidden variable that tracks the amount of light the ship is in. Navigation Constants live inside constants/navigationconstants.json.
 
 |Field|Description|
 |-|-|
