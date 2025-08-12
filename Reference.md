@@ -21,7 +21,7 @@ Any component that references events *does not* require an Id, except for LinkTo
 |-|-|
 |Id|The unique Id of the event. See [Id availability](#id-availability) for availability.|
 |Name|The name of the event.|
-|Description|The text body/description of this event. See [text formatting](#text-formatting) for formatting options.|
+|Description|The text body/description of this event. See [text formatting](#text-formatting) for formatting options. Either the first sentence (split by punctuation) or the first 200 characters will be used for the Teaser.|
 |Image|The filename of the image associated with this event. See [image formatting](#image-formatting).|
 |Urgency|How urgent the event is and whether you can avoid it. Set to "Must" to autofire and remove the "Perhaps Not" button.|
 |QualitiesAffected|An array of QualitiesAffected components which determines which qualities this event affects and how. Cannot be set on a non-autofire root event.|
