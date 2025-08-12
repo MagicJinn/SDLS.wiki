@@ -334,8 +334,7 @@ Some fields, usually descriptions, support text formatting. The following option
 
 ### Image Formatting
 
-Image filenames should be the base name of the image, excluding the extension (.png) and context-specific suffixes like 'gaz' or 'small', which are automatically added by the game. For example, if your images are named "myimage.png", "myimagesmall.png" and "myimagegaz.png" you would specify just "myimage" as the filename in your JSON.
-The only exception to this is ImageName in [areas](#areas).
+Image filenames should be the base name of the image, excluding the extension (.png) and context-specific suffixes like 'gaz' or 'small', which are automatically added by the game. For example, if your images are named "myimage.png", "myimagesmall.png" and "myimagegaz.png" you would specify just "myimage" as the filename in your JSON. The only exception to this is ImageName in [areas](#areas).
 
 ### Setting
 
