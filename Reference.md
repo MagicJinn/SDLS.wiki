@@ -29,7 +29,7 @@ Any component that references events *does not* require an Id, except for LinkTo
 |ChildBranches|All options that can fire from this event. Accepts an array of ChildBranches components.|
 |MoveToAreaId|The area Id to move the character to when this event fires. For non-autofire root events, this must be zero. This change affects the Gazetteer location, not the player's ship location in the world. World location changes are handled by ExoticEffects.|
 |SwitchToSetting|Changes the characters' Setting value when this event fires. Cannot be set to a non-null value on non-autofire root events. Accepts an empty SwitchToSetting component with an Id. `{"Id":number}`.|
-|LimitedToArea|The area this event is able to appear in. Accepts an empty LimitedToArea component with an Id. `{"Id":number}`|
+|LimitedToArea|The area this event is able to appear in. Accepts an empty LimitedToArea component with an Id. `{"Id":number}`. See [Areas](#areas).|
 |Setting|The setting this event can appear in. Similar but different to LimitedToArea (additional documentation needed).|
 |ExoticEffects|The exotic effect to execute when exiting the event. Format is `"[ACTION],parameter1,parameter2,..."`.<br>Options:<br>- "[CHANGE_TERRAIN],`Location`/`OldTileName`,`Location`/`NewTileName`" <sup>(used in Hunter's Keep's and the Zeppelins' transformation)</sup><br>- "[MOVE_TO_PORT],`PortName`"<br>- "[GAME_END_EFFECT_WIN]"<br>- "[GAME_END_EFFECT_LOSE]"<br>- "[SELECT_AVATAR]" <sup>(used after picking an "Addressed As")</sup><br>- "[SELECT_LEGACY]"<br>- "[SPAWN_BEASTIE],`EnemyName`"<br>- "[FIGHT_BEASTIE],`EnemyName`"<br>- "[CHANGE_CURRENT_SHIP]"<br><sup>Note: Both `[SPAWN_BEASTIE]` and `[FIGHT_BEASTIE]` have no obvious implementation in the code, but they do work in practice. They should both do the same thing. Further testing needed.</sup>|
 |Ordering|Where in the list of all events this event will appear. Higher numbers are displayed first.|
@@ -80,6 +80,53 @@ Fields in other components that use/reference the quality component:
 |LimitedToArea|Area where quality can be equipped/unequipped. (Unused in the basegame, possibly non-functional?)|
 |AllowedOn|Determines what kind of possessor can hold this quality. "User" is for special things like DLC related qualities (You most likely won't use this).|
 |IsSlot|Determines if quality is a slot for other qualities (You most likely won't use this).|
+
+## Areas
+
+Storylets are often found at areas. Areas can be ports, but also other miscellaneous areas, like The Surface, Chasms/Abysses, and more. While areas and Storylets are sometimes confused or mentioned interchangeably ([Fallen London](https://sunlesssea.miraheze.org/wiki/Fallen_London), with its sister Storylet [London](https://sunlesssea.miraheze.org/wiki/London!)!), they are not the same.
+
+Areas live in entities/areas.json.
+
+|Field|Description|
+|-|-|
+|Id|The unique Id of the area. See [Id availability](#id-availability) for availability.|
+|Name|The name of the area.|
+|Description|The description of the area.|
+|ImageName|The filename of the image associated with this event. Traditional [image formatting](#image-formatting) rules do **not** apply, with the exception of the file extension being absent.|
+
+For convenience, some notable locations include:
+
+|Name|Id|Name|Id|
+|-|-|-|-|
+|The Unterzee|101925|Fallen London|100321|
+|Port Carnelian|100371|Adam's Way|100372|
+|Iron Republic|100373|Tomb-Colonies|100374|
+|Demeaux Island|100488|Whither|101979|
+|Chapel of Lights|101980|Chelonate|101981|
+|Gaider's Mourn|101982|Grand Geode|101984|
+|Empire of Hands|101985|Irem|101987|
+|Khan's Glory|101988|Khan's Heart|101989|
+|Khan's Shadow|101990|Kingeater's Castle|101991|
+|Mount Palmerston|101992|Nuncio|101993|
+|Port Cecil|101994|The Fathomking's Hold|101996|
+|Salt Lions|101997|Saviour's Rocks|101998|
+|Melting Isles|101999|POLYTHREME|102000|
+|Mutton Island|102001|Hunter's Keep|102002|
+|Isle of Cats|102003|Visage|102004|
+|Dawn Machine|102133|Varchas|102386|
+|Station III|102387|Codex|102623|
+|Shepherd Isles|102768|Abbey Rock|102769|
+|Avid Horizon|102784|Pigmote Isle|102804|
+|Cumaean Canal Staging Area|102832|Light-Ship|102849|
+|Godfall|102852|The Surface|102882|Uttershroom|102960|
+|Mangrove College|103246|Wisdom|103958|
+|Aestival|104204|Frostfound|104276|
+|Underwater entrance to Crow|107686|Gant Pole|107687|
+|Low Barnet|107688|Rosegate|107689|
+|Hideaway|107690|Aigul|107691|
+|Anthe|107692|Scrimshander|107693|
+|Wrack|107694|Nook|107695|
+|Dahut|107696|Limbo|101956|
 
 ## Enhancements
 
@@ -193,8 +240,8 @@ Combat Constants largely govern variables related to combat and enemies. Beastie
 |SneakingDuration|The amount of seconds that a beastie spends sneaking towards the player ship.|
 |SneakingTransitionLength|The amount of seconds to transition into sneaking mode.|
 |SneakingMovementBonus|Speed boost for beasties while in sneaking mode.|
-|IronDamageCoefficient| Value used in the following formula to calculate how much Iron affects your attack damage: `damage + (IronStat * IronDamageCoefficient)`|
-|MirrorsWarmupCoefficient| Value used in the following formula to calculate how much Mirrors affect your warmup time: `BaseWarmUp - (MirrorsWarmupCoefficient / 25) * Mirrors` (approximated formula)|
+|IronDamageCoefficient|Value used in the following formula to calculate how much Iron affects your attack damage: `damage + (IronStat * IronDamageCoefficient)`|
+|MirrorsWarmupCoefficient|Value used in the following formula to calculate how much Mirrors affect your warmup time: `BaseWarmUp - (MirrorsWarmupCoefficient / 25) * Mirrors` (approximated formula)|
 |VeilsAggroCoefficient|Value used in the following formula to calculate how much Veils affects the beasties' AwarenessRange: `AwarenessRange - (VeilsAggroCoefficient * Veils)`|
 |AggroRangeLightsOffModifier|Modifier for aggro range when the prow-lamp is turned off (applied before Veils bonus): `AwarenessRange * AggroRangeLightsOffModifier`|
 |IlluminatedWarmupCoefficient|Multiplier affecting warmup times of attacks when you or a beastie is illuminated.|
