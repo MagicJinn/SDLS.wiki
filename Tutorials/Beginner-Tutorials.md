@@ -168,18 +168,18 @@ Now it is time to learn how to create an event. Events live in events.json, in t
 ```json
 [{
     "Name": "Scraping on glass",
-    "Description": "Like the sound of nails on a chalkboard, but infinitely lighter, silent whispered screeches eminate from the glass. It would be unwise to open the jar, but even more foolish to ignore it.",
+    "Description": "Like the sound of nails on a chalkboard, but infinitely lighter, whispered screeches eminate from the glass. It would be unwise to open the jar, but even more foolish to ignore it.",
     "Image": "honey",
     "Id": 5005022
 }]
 ```
 
-For simplicity, we will create this event the Fallen London area. This will make it easy to access from the beginning of the game. We will also limit the event to captains who have the Jar of Insanity in their posession. Note that requiring an quality does not automatically make the event consume the quality in question.
+For simplicity, we will create this event the Fallen London area using LimitedToArea. This will make it easy to access from the beginning of the game. We will also limit the event to captains who have the Jar of Insanity in their posession, using QualitiesRequired. Note that requiring a quality does not automatically make the event consume the quality in question.
 
 ```json
 [{
     "Name": "Scraping on glass",
-    "Description": "Like the sound of nails on a chalkboard, but infinitely lighter, silent whispered screeches eminate from the glass. It would be unwise to open the jar, but even more foolish to ignore it.",
+    "Description": "Like the sound of nails on a chalkboard, but infinitely lighter, whispered screeches eminate from the glass. It would be unwise to open the jar, but even more foolish to ignore it.",
     "Image": "honey",
     "LimitedToArea": {
         "Id": 100321
