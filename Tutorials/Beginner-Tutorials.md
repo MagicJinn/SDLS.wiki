@@ -65,7 +65,7 @@ To create a quality, we will need to know where qualities live. Detailed informa
 
 To get started, open the file in your preferred text editor and create an array `[]`. All components must be inside an array (with the exception of constants), even if your mod only has a single component in the file. Inside this array, create a component `[{}]`. You can now start to give your quality properties, like a name and other important characteristics. For demonstration purposes, we'll be making a kitchen-sink sort of quality. Please keep in mind that regular qualities in the game are almost always much simpler than this.
 
-Every quality needs a few important properties. Let's give it a name `"Name": "Jar Of Insanity"`, Nature `"Nature": "Thing"`, Category `"Category": "Curiosity"` and Id `"Id": 5005021`. These properties are the most important because they dictate how the quality will fundamentally be used and displayed. The Id is the most important property of any quality, because it is how other components refer to it. I recommend you keep track of the names and Ids of your qualities and events in a different document. This will make it much easier to reference them later. When choosing an Id, take into account [Id Availability](../Reference#id-availability), and also to make it as unique as possible, to avoid the admittedly rare but cumbersome problem of duplicate Ids in multiple mods. I use the following scheme for Ids:
+Every quality needs a few important properties. Let's give it a name `"Name": "Jar of Insanity"`, Nature `"Nature": "Thing"`, Category `"Category": "Curiosity"` and Id `"Id": 5005021`. These properties are the most important because they dictate how the quality will fundamentally be used and displayed. The Id is the most important property of any quality, because it is how other components refer to it. I recommend you keep track of the names and Ids of your qualities and events in a different document. This will make it much easier to reference them later. When choosing an Id, take into account [Id Availability](../Reference#id-availability), and also to make it as unique as possible, to avoid the admittedly rare but cumbersome problem of duplicate Ids in multiple mods. I use the following scheme for Ids:
 
 - **5005**: Personal signature that I use in all my mods
 - **02**: Number of the mod. Legacy Yacht is 00, Sacks As A Mascot is 01, etc.
@@ -77,7 +77,7 @@ We now have our quality, but it's a bit bland and minimal. We can give it a litt
 
 ```json
 [{
-    "Name": "Jar Of Insanity",
+    "Name": "Jar of Insanity",
     "Description": "A jar of murky yellow liquid, almost indistinguishable from honey.",
     "Image": "honey",
     "Nature": "Thing",
@@ -132,11 +132,11 @@ Giving a quality an enhancement is only one of two ways to give it inherit funct
 },
 ```
 
-For testing purposes, we set the Jar Of Insanity to open the Alarming Scholar event. After our changes, our quality should look like this:
+For testing purposes, we set the Jar of Insanity to open the Alarming Scholar event. After our changes, our quality should look like this:
 
 ```json
 [{
-    "Name": "Jar Of Insanity",
+    "Name": "Jar of Insanity",
     "Description": "A jar of murky yellow liquid, almost indistinguishable from honey.",
     "Image": "honey",
     "Nature": "Thing",
@@ -163,4 +163,32 @@ This concludes the basics of creating qualities. The rest can be inferred by usi
 
 ## Creating an event
 
-Now it is time to learn how to create an event. Events live in events.json, in the entities folder, so we will create a file called eventsSDLS.json next to our qualities file. We again start our file with `[]`, and create an event component within `[{}]`. Just like qualities, there are a couple of properties (almost) all events should have. Lets give our event a name  `"Name": TODO`, description `"Description": TODO`, and an Id `"Id": 5005022`.
+Now it is time to learn how to create an event. Events live in events.json, in the entities folder, so we will create a file called eventsSDLS.json next to our qualities file. We again start our file with `[]`, and create an event component within `[{}]`. Just like qualities, there are a couple of properties (almost) all events should have. Lets give our event a name  `"Name": "Scraping on glass"`, description `"Description":"Like the sound of nails on a chalkboard..."`, image `"Image":"Honey"`, and an Id `"Id": 5005022`. Keep in mind that the first sentence (if split by a ., ? or !) or the first 200 characters will be used for the events Teaser.
+
+```json
+[{
+    "Name": "Scraping on glass",
+    "Description": "Like the sound of nails on a chalkboard, but infinitely lighter, silent whispered screeches eminate from the glass. It would be unwise to open the jar, but even more foolish to ignore it.",
+    "Image": "honey",
+    "Id": 5005022
+}]
+```
+
+For simplicity, we will create this event the Fallen London area. This will make it easy to access from the beginning of the game. We will also limit the event to captains who have the Jar of Insanity in their posession. Note that requiring an quality does not automatically make the event consume the quality in question.
+
+```json
+[{
+    "Name": "Scraping on glass",
+    "Description": "Like the sound of nails on a chalkboard, but infinitely lighter, silent whispered screeches eminate from the glass. It would be unwise to open the jar, but even more foolish to ignore it.",
+    "Image": "honey",
+    "LimitedToArea": {
+        "Id": 100321
+    },
+    "QualitiesRequired": [{
+        "AssociatedQualityId": 5005021,
+        "MinLevel": 1,
+        "VisibleWhenRequirementFailed": false
+    }],
+    "Id": 5005022
+}]
+```
