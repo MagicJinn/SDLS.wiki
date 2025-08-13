@@ -83,7 +83,7 @@ Fields in other components that use/reference the quality component:
 
 ## Areas
 
-Storylets are often found at areas. Areas can be ports, but also other miscellaneous areas, like The Surface, Chasms/Abysses, and more. While areas and Storylets are sometimes confused or mentioned interchangeably ([Fallen London](https://sunlesssea.miraheze.org/wiki/Fallen_London), with its sister Storylet [London](https://sunlesssea.miraheze.org/wiki/London!)!), they are not the same. Areas live inside entities/areas.json.
+Storylets are often found in areas. Areas can be ports, but also other miscellaneous areas, like The Surface, Chasms/Abysses, and more. While areas and Storylets are sometimes confused or mentioned interchangeably ([Fallen London](https://sunlesssea.miraheze.org/wiki/Fallen_London), with its sister Storylet [London](https://sunlesssea.miraheze.org/wiki/London!)!), they are not the same. Areas live inside entities/areas.json.
 
 |Field|Description|
 |-|-|
@@ -151,7 +151,7 @@ ChildBranches represent the choices available within the story tree of an event.
 |SuccessEvent|The event that fires if you succeed at the branch's challenge, or none is provided. Accepts a SuccessEvent component.|
 |RareSuccessEvent|An alternate event that fires based on RareSuccessEventChance. Accepts a RareSuccessEvent component.|
 |RareSuccessEventChance|The chance RareSuccessEvent fires, between 1 and 100 (inclusive).|
-|QualitiesRequired|The qualities necessary for this event. This can include:<br>- qualities required for the event to be visible.<br>- qualities required to activate the event.<br>- qualities utilized in the event's challenge.<br>All of these can be used simultaneously.|
+|QualitiesRequired|The qualities necessary for this event. This can include:<br>- qualities required for the event to be visible.<br>- qualities required to activate the event.<br>- qualities utilized in the event's challenge.<br>All of these can be used simultaneously. Accepts a list of QualitiesRequired components.|
 |ButtonText|Text displayed on the button of this branch, instead of `Go` and `Locked` if omitted.|
 |Ordering|Determines the position of this branch in the list of options. Lower numbers are displayed first.|
 |Archived|Makes the event completely invisible forever (You most likely won't use this).|
