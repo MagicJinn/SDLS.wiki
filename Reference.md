@@ -89,7 +89,7 @@ Storylets are often found in areas. Areas can be ports, but also other miscellan
 |-|-|
 |Id|The unique Id of the area. See [Id availability](#id-availability) for availability.|
 |Name|The name of the area.|
-|Description|The description of the area.|
+|Description|The description of the area. See [text formatting](#text-formatting) for formatting options.|
 |ImageName|The filename of the image associated with this event. Traditional [image formatting](#image-formatting) rules do **not** apply, with the exception of the file extension being absent.|
 
 For convenience, some notable locations include:
