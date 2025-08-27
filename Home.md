@@ -29,6 +29,8 @@ It also [increases loading speed](Fastload), and adds quality of life features l
 - [Fastload](Fastload): Reduces load times by up to 5-15 seconds by frontloading data repositories asynchronously and patching methods to be more performant, even with no other mods installed. It also causes images to not be overwritten if they are already present, making modding easier and the game load faster.
 - [LoadIntoSave](LoadIntoSave): Immediately loads the most recent save when the game starts (as if the continue button is pressed) to remove the requirement for manual interaction.
 - [AutoImporter](AutoImporter) Automatically imports new stories into your game, without the need for manual interaction, or to log in to your Fallen London account.
+- Misc Fixes:
+  - Fixes the bug that corrupts your save when removing a mod that added new qualities
 
 <sub>* *SDLS is a compatibility layer, meaning the mods are converted to .json files before being loaded into the game.*</sub>
 
