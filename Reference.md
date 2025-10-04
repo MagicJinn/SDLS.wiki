@@ -1,4 +1,4 @@
-This document aims to provide a comprehensive reference for all components involved in modding Sunless Sea. It is specifically designed for use with SDLS and is not compatible (though comparable) with the vanilla version of Sunless Sea. This reference is heavily based on [this excellent reference document](https://docs.google.com/document/d/1mMTFE5HQ6c73m3H_VVRuq7ERKYx7t2imzDdDf2zyxoA) ([archived](exotico_reference_document.docx)) created by Exotico.
+This document aims to provide a comprehensive reference for all components involved in modding Sunless Sea. It is specifically designed for use with SDLS and is not compatible (though comparable) with the vanilla version of Sunless Sea. This reference is heavily based on [this excellent reference document](https://docs.google.com/document/d/1mMTFE5HQ6c73m3H_VVRuq7ERKYx7t2imzDdDf2zyxoA) <sup>([archived](exotico_reference_document.docx))</sup> created by Exotico.
 
 Components will be referred to by their internal names, regardless of singular or plural forms. For example, qualities.json contains qualities components. Some components may directly reference another component, such as DefaultEvent, which is a direct reference to the events component, but they will be referred to by their base name instead of what they reference. The capitalization of components will always align with their internal names, except when derived from filenames, which may have context-based capitalization. For example, events.json > Events, UseEvent > UseEvent.
 
@@ -158,7 +158,7 @@ ChildBranches represent the choices available within the story tree of an event.
 
 ## QualitiesRequired
 
-QualitiesRequired represents all the qualities the player must posess to interact with an event, and at what level. QualitiesRequired can be used to add an event challenge, gate access to an event or completely hide it. QualitiesRequired live inside a ChildBranch, as an array of components.
+QualitiesRequired represents all the qualities the player must posess to interact with an event, and at what level. QualitiesRequired can be used to add an event challenge, gate access to an event or completely hide it. QualitiesRequired live inside an event, as an array of QualitiesRequired.
 
 |Field|Description|
 |-|-|
@@ -173,7 +173,7 @@ QualitiesRequired represents all the qualities the player must posess to interac
 
 ## QualitiesAffected
 
-QualitiesAffected represent all the qualities that will be altered as a result of the current ChildBranches event, and by how much.
+QualitiesAffected represent all the qualities that will be altered as a result of the current ChildBranches event, and by how much. QualitiesAffected live inside an event, as an array of QualitiesAffected.
 
 |Field|Description|
 |-|-|
@@ -195,7 +195,7 @@ Exchanges represents all shops (and surprisingly, the shipyard) in a port. Shops
 |Name|The name displayed at the top of the shops tab.|
 |Description|The text body/description displayed below the shops tab name. See [text formatting](#text-formatting) for formatting options.|
 |Shops|Every single individual shop that is available at the current port. Accepts an array of Shops components.|
-|SettingIds|An array of settings the exchanges will appear in. See [Setting](#setting). <sup>Example: [MARKET OF HUNGERS](https://sunlesssea.fandom.com/wiki/Iron_Republic#Shops)</sup>|
+|SettingIds|An array of Settings the exchanges will appear in. See [Setting](#setting). <sup>Example: [MARKET OF HUNGERS](https://sunlesssea.fandom.com/wiki/Iron_Republic#Shops)</sup>|
 
 **Note: Due to limitations in Sunless Sea and SDLS 1.8.0 (current) and below, only 1 mod can edit the exchanges at any particular port.**
 
